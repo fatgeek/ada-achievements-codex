@@ -117,8 +117,9 @@ code, pre { font-family: var(--font-mono); font-size: .9em; }
   .badge-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .badge-row > img { grid-column: auto; }
   .closing__links .footer__col { grid-column: span 4; }
 }
-/* Phones: the badge case grows past two screens with its 50 badges. */
-@media (max-width: 639px) { #badges { --hm: 1; } }
+/* The gallery follows its content instead of reserving two viewport-height rows. */
+#badges { height: auto; min-height: 0; }
+#badges > .wrap { height: auto; gap: var(--s-6); }
 @media (max-width: 359px) { #install { --hm: 2; } }
 
 .nav__logo, .nav__name { white-space: nowrap; } .nav .nav__logo { flex: none; }
@@ -145,7 +146,7 @@ h1, h2 { hyphens: manual; overflow-wrap: normal; }
 .player-frame video { width: 100%; display: block; accent-color: var(--c-accent); }
 .btn.btn--primary { font-size: 20px; font-weight: 700; }
 @media (max-width: 479px) { .nav-cta-detail { display: none; } }
-.catalog-note { color: var(--c-muted); max-width: 70ch; margin: var(--s-5) 0 0; }
+.catalog-note { color: var(--c-muted); max-width: 70ch; margin: 0; }
 .catalog-note a { color: var(--c-ink); text-decoration: underline; text-underline-offset: .2em; }
 .trophy-example { margin: 0; min-width: 0; }
 .trophy-example figcaption { color: var(--c-muted); font-size: 14px; margin-bottom: var(--s-3); }

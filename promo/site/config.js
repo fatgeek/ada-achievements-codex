@@ -17,7 +17,7 @@ export const CONFIG = {
   repo: 'https://github.com/fatgeek/ada-achievements-codex',
   install: ['codex plugin marketplace add .', 'codex plugin add ada-achievements-codex@ada-local'],
   tiers: ['Bronze', 'Silver', 'Gold', 'Legendary'],
-  badgeGroups: [['Bronze'], ['Silver', 'Gold', 'Legendary']],   // the badge case's two screens
+  badgeGroups: [['Bronze'], ['Silver', 'Gold', 'Legendary']],   // the badge case's tier groups
   badgeSrc: '../art/paper-automata/badges', // relative to promo/
   badgeStyles: ['aura', 'ring'],         // one sub-folder per style: <style>/<id>.png
   heroImage: 'img/ada-hello.webp',       // the character on the hero stage (its speech bubble at top right)
