@@ -4,10 +4,11 @@
 @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("fonts/jetbrains-mono-500-latin.woff2") format("woff2"); }
 
 :root {
-  --font-display: "Bowlby One", "Arial Black", sans-serif;
+  --font-display: "Work Sans", system-ui, sans-serif;
   --font-text: "Work Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --display-weight: 400; --display-tracking: 0; --display-tracking-xl: 0;
+  --display-weight: 650; --display-tracking: .01em; --display-tracking-xl: .01em;
+  font-synthesis: none;
 }
 ::selection { background: var(--c-accent); color: var(--c-accent-ink); }
 html { scrollbar-color: var(--c-line) var(--c-ground); }
@@ -24,7 +25,7 @@ code, pre { font-family: var(--font-mono); font-size: .9em; }
 
 /* Hero: the head row above the stage (the layout's product rules key on an img stage, so they're repeated here). */
 .stage-head { align-items: end; }
-.stage-head h1 { font-size: clamp(32px, 8.4vw, 68px); line-height: 1.02; }
+.stage-head h1 { font-size: clamp(32px, 8.4vw, 68px); line-height: 1.1; }
 @media (min-width: 1280px) { .stage-head h1 { font-size: clamp(40px, 4.8vw, 68px); } }
 @media (min-width: 1024px) and (max-width: 1279px) { .stage-head h1 { font-size: 40px; } }
 @media (max-width: 1023px) { .stage-head { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-4); } .stage-head h1 { margin: 0; } }
@@ -122,7 +123,7 @@ code, pre { font-family: var(--font-mono); font-size: .9em; }
 #badges > .wrap { height: auto; gap: var(--s-6); }
 @media (max-width: 359px) { #install { --hm: 2; } }
 
-.nav__logo, .nav__name { white-space: nowrap; } .nav .nav__logo { flex: none; }
+.nav__logo, .nav__name { white-space: nowrap; } .nav .nav__logo { flex: none; font-family: "Bowlby One", sans-serif; font-weight: 400; letter-spacing: .01em; }
 
 /* Display headings break between words, never inside one. */
 h1, h2 { hyphens: manual; overflow-wrap: normal; }
@@ -143,7 +144,7 @@ h1, h2 { hyphens: manual; overflow-wrap: normal; }
 
 /* The companion demonstration sits on the same ground as Ada's paper cutout. */
 .player-frame video { width: 100%; display: block; accent-color: var(--c-accent); }
-.btn.btn--primary { font-size: 20px; font-weight: 700; }
+.btn.btn--primary { font-family: var(--font-text); font-size: 20px; font-weight: 650; letter-spacing: .01em; }
 @media (max-width: 479px) { .nav-cta-detail { display: none; } }
 .catalog-note { color: var(--c-muted); max-width: 70ch; margin: 0; }
 .catalog-note a { color: var(--c-ink); text-decoration: underline; text-underline-offset: .2em; }
