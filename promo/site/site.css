@@ -156,3 +156,11 @@ h1, h2 { hyphens: manual; overflow-wrap: normal; }
 #install { height: auto; }
 #install > .wrap { height: auto; }
 @media (prefers-reduced-motion: reduce) { .award img { transition: none; } .award:hover img, .award:focus-visible img { transform: none; } }
+
+/* The same namesake note and gold asterisk as the Claude edition. */
+.hero__note { margin: var(--s-3) 0 0; max-width: 75ch; color: var(--c-muted); font-size: var(--t-small); }
+.hero__note > span, .namesake-mark { color: var(--c-gold); font-family: var(--font-display); }
+.namesake-mark { text-decoration: none; }
+.hero__note a { color: var(--c-ink); text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 1024px) { .stage-head .hero__note { grid-column: 9 / -1; grid-row: 3; margin: 0; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .stage-head .hero__note { grid-column: 7 / -1; } }

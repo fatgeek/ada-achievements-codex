@@ -2,7 +2,7 @@
 
 Earn achievements as you work in Codex, from your first edit to a 100-day streak. Keep a local trophy case with 50 Paper Automata badges in four tiers. An optional Windows companion adds a cobalt popup and coin chime.
 
-Ada is named for [Ada Lovelace](https://en.wikipedia.org/wiki/Ada_Lovelace), the mathematician who published an algorithm for Charles Babbage’s proposed Analytical Engine in 1843.
+Ada is named for [Ada Lovelace](https://en.wikipedia.org/wiki/Ada_Lovelace), who in 1843 published what is often called the first computer program.
 
 For Claude Code, see [Ada's Achievements for Claude](https://github.com/fatgeek/ada-achievements-claude).
 
