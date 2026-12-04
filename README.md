@@ -105,6 +105,6 @@ Based on [Ada's Achievements for Claude](https://github.com/fatgeek/ada-achievem
 
 References: [Codex hooks](https://learn.chatgpt.com/docs/hooks), [plugin packaging](https://developers.openai.com/plugins/build/plugins).
 
-Support development: [Buy me a coffee on Ko-fi](https://ko-fi.com/L4V82BSVYF).
+Support development on [Ko-fi](https://ko-fi.com/L4V82BSVYF) or [Buy Me a Coffee](https://buymeacoffee.com/fatgeek).
 
 Unofficial community project; not affiliated with or endorsed by OpenAI or Anthropic.
