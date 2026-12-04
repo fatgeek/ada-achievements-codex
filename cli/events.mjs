@@ -54,7 +54,7 @@ export function toolHits(event, session) {
     const patch = input.command ?? input.patch;
     if (typeof patch !== 'string') return [];
     const paths = [];
-    for (const line of patch.split('\n')) {
+    for (const line of patch.split(/\r?\n/)) {
       const file = /^\*\*\* (?:Add|Update|Delete) File: (.+)$/.exec(line);
       const move = /^\*\*\* Move to: (.+)$/.exec(line);
       if (file) paths.push(file[1]);

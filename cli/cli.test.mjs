@@ -109,13 +109,17 @@ test('native Bash stdout cannot supply exit status or award shell achievements',
 });
 
 test('a multi-file patch counts files and extensions but only one tool; Codex paths map to existing IDs', () => {
-  const db = openStore(temp());
-  const ids = handleEvent(db, patch('many', 'one', ['AGENTS.md', '.codex/config.toml', 'x.ts', 'x.py', 'x.js']), day);
-  assert(ids.includes('claudemd') && ids.includes('settings') && ids.includes('polyglot'));
-  assert.equal(progress(db).counts.edit, 5);
-  assert.equal(readState(db, 'session:one', {}).tools, 1);
-  assert.equal(progress(db).exts.length, 5);
-  db.close();
+  for (const newline of ['\n', '\r\n']) {
+    const db = openStore(temp());
+    const event = patch('many', 'one', ['AGENTS.md', '.codex/config.toml', 'x.ts', 'x.py', 'x.js']);
+    event.tool_input.command = event.tool_input.command.replaceAll('\n', newline);
+    const ids = handleEvent(db, event, day);
+    assert(ids.includes('claudemd') && ids.includes('settings') && ids.includes('polyglot'));
+    assert.equal(progress(db).counts.edit, 5);
+    assert.equal(readState(db, 'session:one', {}).tools, 1);
+    assert.equal(progress(db).exts.length, 5);
+    db.close();
+  }
 });
 
 test('resume and compaction preserve the session and do not inflate the session count', () => {
