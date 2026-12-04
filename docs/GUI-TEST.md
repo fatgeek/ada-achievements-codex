@@ -23,7 +23,7 @@ Expect at least Hello, World and First Draft, worth 20 points together. Time-of-
 
 Record the desktop version, whether each message appeared, and the trophy result. No transcript or account configuration is needed. Keep the test database for diagnosis.
 
-Shell-based awards remain unavailable in the tested Codex CLI because its hook events omit exit status; see [the shell result](CLI-TEST.md#live-shell-result--december-3-2026). The CLI and desktop appearance are separate checks.
+The original success-based shell awards were unavailable in this test because hook events omit exit status. Version 0.2.0 counts completed shell calls and replaces the unobservable rules; see [the shell result](CLI-TEST.md#live-shell-result--december-3-2026). The CLI and desktop appearance are separate checks.
 
 ## Windows-local runtime checks
 

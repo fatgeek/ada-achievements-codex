@@ -6,7 +6,7 @@ A local Codex hook adapter for people who enjoy a little play in their developme
 
 ## Product truth
 
-The shared catalog has 50 achievements across Bronze, Silver, Gold and Legendary tiers. Supported Codex events include session lifecycle, successful file patches, subagent starts and observable local tool calls. Current native shell payloads omit exit status, so shell awards remain unavailable. Some hosted events are also missing; Full Stack and Completionist cannot currently be earned through supported events alone.
+The Codex catalog has 50 earnable achievements across Bronze, Silver, Gold and Legendary tiers. Session lifecycle, successful file patches, completed shell calls, subagent starts and observable local tools supply the evidence. Command milestones count completed calls regardless of exit status. Full Stack uses five file categories in one session; Completionist requires every current badge. Historical removed badge IDs cannot substitute for new milestones.
 
 Progress lives in local SQLite, with transactions and duplicate suppression. Hooks store counts and identifiers rather than command text, patches or transcripts, and make no network requests. The opt-in remote companion uses an explicitly selected SSH host and launcher path to read trophy data.
 
@@ -20,4 +20,4 @@ The landing page inherits the Claude edition's layout, local Bowlby One / Work S
 
 Native Codex messages use host styling; they were absent from the saved desktop views checked. The separate Windows companion supplies the illustrated popup and sound. Rendered demonstrations are labeled. Existing Windows implementation, persistence, popup, chime, mute and video-export checks are complete.
 
-Development and previews remain local. The site documents installation from a source checkout and does not claim a public download or OpenAI directory listing. It is an unofficial community project, based on the MIT-licensed Claude edition. There are no testimonials, user counts or commercial claims.
+The public GitHub repository and Pages site document installation from the GitHub marketplace. Hook-dependent plugins do not claim an OpenAI directory listing. It is an unofficial community project, based on the MIT-licensed Claude edition. There are no testimonials, user counts or commercial claims.

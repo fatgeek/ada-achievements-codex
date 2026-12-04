@@ -11,12 +11,7 @@ const windows = process.platform === 'win32';
 const launcher = join(root, windows ? 'bin/ada.cmd' : 'bin/ada');
 const [command = 'help', ...args] = process.argv.slice(2);
 const database = resolve(args.find(arg => arg !== '--json') ?? join(homedir(), '.local/share/ada-achievements-codex/progress.sqlite'));
-const rows = CATALOG.map(row => ({...row, ...({
-  claudemd: {blurb: 'Wrote your first AGENTS.md.'},
-  settings: {blurb: 'Changed your Codex settings.'},
-  mod: {title: 'Plugin Maker', blurb: 'Wrote your first Codex plugin file.'},
-  slashcmd: {blurb: 'Made your first custom Codex prompt.'},
-}[row.id] ?? {})}));
+const rows = CATALOG;
 const notice = ids => ids.map(id => {
   const row = rows.find(row => row.id === id);
   return `★ ACHIEVEMENT UNLOCKED · ${row.tier} · ${row.title} — ${row.blurb} (+${POINTS[row.tier]})`;

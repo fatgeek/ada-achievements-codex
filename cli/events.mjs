@@ -1,16 +1,13 @@
-import {createHash} from 'node:crypto';
-import {classify, judge} from '../hooks/catalog.ts';
+import {classify} from '../hooks/catalog.ts';
 
-export const commandHash = command => createHash('sha256').update(command).digest('hex');
-
-// shortcut: native Bash hooks omit exit status; award only when the host supplies structured status.
+// Shell status is optional: call-count awards never imply successful execution.
 export function resultStatus(response, tool) {
   if (response && typeof response === 'object') {
     if (response.deny !== undefined || response.isError === true || response.error) return false;
     const code = response.exit_code ?? response.exitCode ?? response.metadata?.exit_code;
     if (typeof code === 'number') return code === 0;
     if (response.session_id && code == null) return null;
-    if (response.success === true) return true;
+    if (typeof response.success === 'boolean') return response.success;
   }
   const output = typeof response === 'string' ? response : response?.output;
   if (typeof output === 'string') {
@@ -20,34 +17,20 @@ export function resultStatus(response, tool) {
   return response == null ? null : true;
 }
 
-function edit(path) {
-  path = path.replaceAll('\\', '/');
-  const hit = classify('Edit', {file_path: path});
-  hit.keys = hit.keys.filter(key => !['claudemd', 'settings', 'mod', 'memory', 'slashcmd', 'worktree'].includes(key));
-  if (/(^|\/)AGENTS\.md$/.test(path)) hit.keys.push('claudemd');
-  if (/(^|\/)\.codex\/config\.toml$/.test(path)) hit.keys.push('settings');
-  if (/(^|\/)\.codex\/plugins\/|(^|\/)plugin\.json$|(^|\/)\.agents\/plugins\/marketplace\.json$/.test(path)) hit.keys.push('mod');
-  if (/(^|\/)\.codex\/prompts\/.+\.md$/.test(path)) hit.keys.push('slashcmd');
-  if (/(^|\/)\.codex\/worktrees\//.test(path)) hit.keys.push('worktree');
-  return hit;
-}
-
-export function toolHits(event, session) {
+export function toolHits(event) {
   const tool = event.tool_name;
   const input = event.tool_input;
   if (typeof tool !== 'string' || !input || typeof input !== 'object') return [];
-  if (event.tool_response?.deny !== undefined) return [];
+  if (event.tool_response?.deny !== undefined || event.tool_response?.isError === true || event.tool_response?.error) return [];
   const status = resultStatus(event.tool_response, tool);
   const shell = ['Bash', 'exec_command', 'shell_command', 'shell'].includes(tool);
   if (shell) {
     const command = input.command ?? input.cmd;
-    if (typeof command !== 'string' || status === null) return [];
-    const hash = commandHash(command);
-    const failed = session.failed.includes(hash) ? [command] : [];
-    const judged = judge('Bash', {command}, {isError: !status}, failed);
-    if (!status) session.failed = [...new Set([...session.failed, hash])].slice(-50);
-    else session.failed = session.failed.filter(item => item !== hash);
-    return judged.hit ? [judged.hit] : [];
+    const response = event.tool_response;
+    // A live unified-exec process is counted only when its completion hook arrives.
+    if (typeof command !== 'string' || (response?.session_id && status === null)) return [];
+    const completed = typeof response === 'string' || status !== null || typeof response?.output === 'string';
+    return completed ? [classify('Bash', input)] : [];
   }
   if (status !== true) return [];
   if (tool === 'apply_patch') {
@@ -60,16 +43,15 @@ export function toolHits(event, session) {
       if (file) paths.push(file[1]);
       if (move && paths.length) paths[paths.length - 1] = move[1];
     }
-    return [...new Set(paths)].map(edit);
+    return [...new Set(paths)].map(path => classify('Edit', {file_path: path}));
   }
   // SubagentStart counts the launch once; the spawning tool's completion must not count it again.
   if (['spawn_agent', 'Agent', 'Task', 'write_stdin'].includes(tool)) return [];
   if (['Edit', 'Write', 'MultiEdit', 'NotebookEdit'].includes(tool)) {
     const path = input.file_path ?? input.notebook_path;
-    return typeof path === 'string' ? [edit(path)] : [];
+    return typeof path === 'string' ? [classify('Edit', {file_path: path})] : [];
   }
-  const aliases = {update_plan: 'ExitPlanMode', request_user_input: 'AskUserQuestion', read_file: 'Read'};
-  return [classify(aliases[tool] ?? tool, input)];
+  return [classify(tool, input)];
 }
 
 export function validateEvent(event) {

@@ -6,8 +6,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawn, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 import {openStore, handleEvent, readState} from './store.mjs';
-import {resultStatus, commandHash} from './events.mjs';
+import {resultStatus} from './events.mjs';
 import {CATALOG} from '../hooks/catalog.ts';
 
 const main = fileURLToPath(new URL('./main.mjs', import.meta.url));
@@ -79,37 +80,36 @@ test('native JSON messages appear once; malformed events do not create a databas
   assert(!existsSync(missing));
 });
 
-test('failed and denied tools do not award; successful retry does, without storing the command', () => {
-  const path = temp();
-  const db = openStore(path);
+test('shell completions count once regardless of exit status and never save command text', () => {
+  const path = temp(), db = openStore(path);
   const command = 'pytest --api-key=private-value';
-  assert.deepEqual(handleEvent(db, tool('Bash', {command}, {exit_code: 1}, 'failed'), day), []);
-  assert.deepEqual(handleEvent(db, tool('Bash', {command}, {deny: 'no'}, 'denied'), day), []);
-  const ids = handleEvent(db, tool('Bash', {command}, {exit_code: 0}, 'passed'), day);
-  assert(ids.includes('test') && ids.includes('comeback'));
-  assert.equal(progress(db).counts.bash, 1);
+  for (const [id, response] of [['failed', {exit_code: 1}], ['passed', {exit_code: 0}], ['native', 'output']]) {
+    handleEvent(db, tool('Bash', {command}, response, id), day);
+    assert.deepEqual(handleEvent(db, tool('Bash', {command}, response, id), day), []);
+  }
+  handleEvent(db, tool('Bash', {command}, {deny: 'no'}, 'denied'), day);
+  assert.equal(progress(db).counts.shell, 3);
+  assert(!progress(db).unlocked.test && !progress(db).unlocked.comeback);
   db.close();
   assert(!readFileSync(path).includes(Buffer.from('private-value')));
 });
 
-test('pending and unknown shell results earn nothing and do not consume the completion id', () => {
-  const db = openStore(temp());
-  const input = {command: 'npm test'};
-  assert.deepEqual(handleEvent(db, tool('Bash', input, {session_id: 123}, 'same'), day), []);
-  assert.deepEqual(handleEvent(db, tool('Bash', input, {output: 'unknown shape'}, 'same'), day), []);
-  assert(handleEvent(db, tool('Bash', input, {exit_code: 0}, 'same'), day).includes('test'));
-  assert.equal(progress(db).counts.bash, 1);
+test('pending and malformed shell results do not consume the completion id', () => {
+  const db = openStore(temp()), input = {command: 'npm test'};
+  for (const response of [{session_id: 123, output: 'still running'}, {}, null]) {
+    assert.deepEqual(handleEvent(db, tool('Bash', input, response, 'same'), day), []);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM seen').get().n, 0);
+  }
+  handleEvent(db, tool('Bash', input, 'done', 'same'), day);
+  assert.equal(progress(db).counts.shell, 1);
   db.close();
 });
 
-test('a denied command does not arm Comeback Kid', () => {
+test('denied or transport-error callbacks cannot earn call-count badges', () => {
   const db = openStore(temp());
-  const input = {command: 'npm test'};
-  handleEvent(db, tool('Bash', input, {deny: 'refused'}, 'denied'), day);
-  assert.deepEqual(readState(db, 'session:one', {}).failed, []);
-  const ids = handleEvent(db, tool('Bash', input, {exit_code: 0}, 'allowed'), day);
-  assert(ids.includes('test'));
-  assert(!ids.includes('comeback'));
+  for (const response of [{deny: 'refused'}, {isError: true}, {error: 'not started'}])
+    assert.deepEqual(handleEvent(db, tool('Bash', {command: 'pwd'}, response), day), []);
+  assert.equal(progress(db).counts?.shell, undefined);
   db.close();
 });
 
@@ -119,20 +119,19 @@ test('supported output envelopes discriminate success and errors', () => {
   assert.equal(resultStatus('Process exited with code 0\nOutput: ok', 'Bash'), null);
   assert.equal(resultStatus('Process exited with code 2', 'Bash'), null);
   assert.equal(resultStatus({isError: true, content: []}, 'mcp__test__tool'), false);
+  assert.equal(resultStatus({success: false}, 'mcp__test__tool'), false);
   assert.equal(resultStatus({content: [{type: 'text', text: 'ok'}]}, 'mcp__test__tool'), true);
 });
 
-test('native Bash stdout cannot supply exit status or award shell achievements', () => {
-  const db = openStore(temp());
-  const input = {command: 'npm test'};
-  // A command that exits 7 can print the same text as a successful command.
+test('native Bash stdout counts completed calls without inferring exit status', () => {
+  const db = openStore(temp()), input = {command: 'npm test'};
   for (const [i, output] of ['', 'shell-probe', '# pass 1\n# fail 0', 'Exit code: 0', 'Process exited with code 0'].entries()) {
     assert.equal(resultStatus(output, 'Bash'), null);
-    assert.deepEqual(handleEvent(db, tool('Bash', input, output, `raw-${i}`), day), []);
+    handleEvent(db, tool('Bash', input, output, `raw-${i}`), day);
   }
-  assert.equal(progress(db).counts?.bash, undefined);
-  assert.deepEqual(readState(db, 'session:one', {}).failed, []);
-  assert.equal(db.prepare('SELECT count(*) AS n FROM seen').get().n, 0);
+  assert.equal(progress(db).counts.shell, 5);
+  assert.equal(progress(db).counts.test, undefined);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM seen').get().n, 5);
   db.close();
 });
 
@@ -256,9 +255,15 @@ test('the shared catalog and approved custom badge outputs cover the same 50 IDs
   const manifest = JSON.parse(readFileSync(new URL('../art/paper-automata/badge-checks.json', import.meta.url), 'utf8'));
   assert.equal(CATALOG.length, 50);
   for (const row of CATALOG) {
-    for (const style of ['aura', 'ring']) assert(manifest.some(file => file.file.endsWith(`/${style}/${row.id}.png`)));
+    for (const style of ['aura', 'ring']) {
+      const entry = manifest.find(file => file.file.endsWith(`/${style}/${row.id}.png`));
+      assert(entry, `${style}/${row.id}`);
+      const bytes = readFileSync(new URL('../' + entry.file, import.meta.url));
+      assert.equal(bytes.length, entry.bytes);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256);
+    }
   }
-  assert.notEqual(commandHash('private-a'), commandHash('private-b'));
+  assert.equal(manifest.length, 100);
 });
 
 test('Codex compatibility packaging selects CLI hooks and existing badge assets', () => {
@@ -317,12 +322,13 @@ test('prepare preserves edits and progress and refuses to replace a modified hoo
   assert.equal(readFileSync(hooks, 'utf8'), '{"my_custom_hook":true}');
 });
 
-test('plan, question and MCP media completions use the shared achievements', () => {
+test('native plan, question and MCP completions earn only observable milestones', () => {
   const db = openStore(temp());
   assert(handleEvent(db, tool('update_plan', {}, 'ok', 'plan'), day).includes('plan'));
   assert(handleEvent(db, tool('request_user_input', {}, {answers: {}}, 'ask'), day).includes('ask'));
-  assert(handleEvent(db, tool('mcp__kie__generate_image', {}, {content: []}, 'image'), day).includes('image'));
+  assert(handleEvent(db, tool('mcp__kie__generate_image', {}, {content: []}, 'image'), day).includes('mcp'));
   assert.deepEqual(handleEvent(db, tool('mcp__kie__generate_video', {}, {isError: true}, 'video'), day), []);
-  assert.equal(progress(db).counts.media, 1);
+  assert.equal(progress(db).counts.mcp, 1);
+  assert.equal(progress(db).counts.media, undefined);
   db.close();
 });

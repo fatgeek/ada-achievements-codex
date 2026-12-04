@@ -1,6 +1,6 @@
 {
   "name": "ada-achievements-codex",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local achievements for Codex CLI with a saved trophy case.",
   "hooks": "./cli/hooks.json",
   "interface": {

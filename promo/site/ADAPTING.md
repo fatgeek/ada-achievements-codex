@@ -6,7 +6,7 @@ The site inherits the Claude edition's page structure, badge case and Remotion h
 | --- | --- |
 | Palette, tier metals and animation colors | `theme.js` |
 | Host names, local install commands, hero badges and asset paths | `config.js` |
-| Achievement rules and IDs | `../../hooks/catalog.ts`; `config.js` applies the same display names as `cli/main.mjs` |
+| Achievement rules, IDs and display text | `../../hooks/catalog.ts`, used directly by the CLI and site |
 | Badge art | `CONFIG.badgeSrc`, with `aura/<id>.png` and `ring/<id>.png` |
 | Hero character | `CONFIG.heroImage`; the current image reuses the original Kie.ai Paper Automata wave through `tools/make_badges.py`'s cutout helper |
 | Hero bubble alignment and animation | `HeroUnlock.jsx` |

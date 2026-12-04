@@ -28,7 +28,7 @@
     "final_export_sha256": "dfedccb3eff9dcc775da83fbeabcf23112e9e20b9bdf265cc47feeed5b44c064"
   },
   "host_accent": "Personal accent lookup remains unverified; approved cobalt is the explicit default",
-  "workflow": "Local development only; defer GitHub until near release",
+  "workflow": "Published Codex catalog; rebuild replacement aura/ring badges with the existing custom badge builder and approved poses.",
   "featured_achievements": {
     "code": {
       "title": "First Draft",
@@ -37,8 +37,9 @@
     },
     "bash100": {
       "title": "Shell Collector",
-      "description": "Ran 100 shell commands.",
+      "description": "Completed 100 shell tool calls, regardless of exit status.",
       "art": "Frazzled Ada holding a seashell; silver aura or ring"
     }
-  }
+  },
+  "catalog_version": "0.2.0"
 }

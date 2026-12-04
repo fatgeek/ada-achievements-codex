@@ -30,7 +30,8 @@ test('built page has complete local assets and labels the companion accurately',
   const html = readFileSync(join(out, 'index.html'), 'utf8');
   assert(!html.includes('{{'));
   assert(html.includes('separate companion'));
-  assert(html.includes('shell achievements stay locked'));
+  assert(html.includes('All 50 badges can be earned.'));
+  assert(html.includes('they do not certify success'));
   assert(html.includes('codex plugin marketplace add fatgeek/ada-achievements-codex'));
   assert(html.includes('codex plugin add ada-achievements-codex@ada-local'));
   for (const family of ['bowlbyone', 'worksans', 'jetbrainsmono']) {

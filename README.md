@@ -76,15 +76,16 @@ The folder contains `aura/<id>.png` and `ring/<id>.png`. Missing or unreadable c
 
 Progress is saved at `~/.local/share/ada-achievements-codex/progress.sqlite`. From a source checkout, run `./bin/ada trophies` on Linux or `.\bin\ada.cmd trophies` on Windows to read it. Add `--json` for structured output.
 
-The database stores counters, unlock times, session/tool identifiers, file extensions, SSH hostnames, and hashes of failed commands for retry detection. Command text, patches, tool output and transcripts are not saved. Hook tracking and trophy commands make no network calls. The optional remote companion reads trophy data over SSH.
+The database stores counters, unlock times, session/tool identifiers and file extensions. Earlier versions’ hostnames and command hashes remain in existing databases but are no longer collected. Command text, patches, tool output and transcripts are not saved. Hook tracking and trophy commands make no network calls. The optional remote companion reads trophy data over SSH.
 
-Earned awards and totals are retained. Session details and callback IDs expire after 90 days without activity; resuming a session refreshes its activity before cleanup. A callback re-delivered after its session has expired can be counted again. Existing databases receive a 90-day grace period when activity tracking is added. Errors preserve existing progress and report without blocking your work.
+Existing unlock timestamps and counters are retained. Retired badge IDs stay in the JSON progress record; they do not count toward the current trophy total or Completionist. Replacement badges have new IDs and must be earned through their own rules. Previous successful-command counts carry forward into completed-call totals. Session details and callback IDs expire after 90 days without activity; resuming a session refreshes its activity before cleanup. A callback re-delivered after its session has expired can be counted again. Existing databases receive a 90-day grace period when activity tracking is added. Errors preserve existing progress and report without blocking your work.
 
 ## Current limits
 
-- Session starts and resumes, successful file patches, subagent launches and supported local tool calls can earn achievements.
-- Codex CLI 0.169.0 supplies shell output without an exit status. Shell Collector, Green Light, Comeback Kid and other shell-based milestones therefore stay locked in that client. Shell awards require structured completion status; printed status lines and passing-test text cannot substitute for it.
-- Hosted web search, artifact publishing, memory, skill use, shell-based file reads and background work lack reliable events. Full Stack and Completionist are consequently out of reach with the currently supported events alone.
+- All 50 current badges have an unlock path through supported Codex hooks. See the [badge guide](docs/BADGES.md) for every rule.
+- File badges count successful `apply_patch` edits, including each file in a multi-file patch. Edits made through a shell command do not supply file-patch events.
+- Shell Collector and Thousand Commands count completed shell tool calls, including nonzero exits. No award claims that tests passed, a push succeeded, or a remote host was reached; the tested client does not expose that evidence reliably.
+- Plans and questions use Codex’s local tools. Delegator and Swarm require subagent support; Plugged In requires a configured MCP tool. These are supported Codex features, not hosted web-search or media-generation guesses.
 - Native notices depend on the Codex client. The Windows companion shows only achievements earned after it starts.
 - Hook-bearing plugins use manual distribution and are currently ineligible for the public OpenAI plugin directory.
 
@@ -93,7 +94,7 @@ Earned awards and totals are retained. Session details and callback IDs expire a
 To test in an isolated workspace, follow the [Linux checklist](docs/CLI-TEST.md) or [Windows checklist](docs/GUI-TEST.md). Both include recorded results and preserve existing progress. Install from a checkout with `codex plugin marketplace add .` before the same plugin-add command above. Source changes require a reinstall or version update to reach an installed snapshot.
 
 ```bash
-node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs cli/catalog.test.mjs
+node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs cli/catalog.test.mjs cli/reachability.test.mjs
 
 # With PowerShell available; mocks the data sources and opens no popup:
 pwsh -NoProfile -File cli/popup.test.ps1

@@ -28,6 +28,7 @@ cpSync(join(SITE, 'kit'), join(OUT, 'assets'), {recursive: true});
 
 for (const d of ['fonts', 'img']) cpSync(join(SITE, d), join(OUT, d), {recursive: true});
 cpSync(join(SITE, 'site.css'), join(OUT, 'site.css'));
+rmSync(join(OUT, 'badges'), {recursive: true, force: true});
 for (const s of CONFIG.badgeStyles) cpSync(resolve(PROMO, CONFIG.badgeSrc, s), join(OUT, 'badges', s), {recursive: true});
 cpSync(resolve(PROMO, CONFIG.chimeSrc), join(OUT, 'chime.wav'));
 cpSync(resolve(PROMO, CONFIG.demoSrc), join(OUT, 'demo.mp4'));

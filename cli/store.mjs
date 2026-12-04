@@ -2,7 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {apply, earned, emptyProgress, emptySession, localDay} from '../hooks/catalog.ts';
-import {toolHits, validateEvent, resultStatus} from './events.mjs';
+import {toolHits, validateEvent} from './events.mjs';
 
 export function openStore(path, {readOnly = false} = {}) {
   if (!readOnly) mkdirSync(dirname(path), {recursive: true, mode: 0o700});
@@ -62,9 +62,10 @@ export function handleEvent(db, event, now = new Date()) {
       }
     } else {
       const id = `${kind}:${kind === 'PostToolUse' ? event.tool_use_id : event.agent_id}`;
-      if (kind === 'SubagentStart' || resultStatus(event.tool_response, event.tool_name) !== null) {
+      hits = kind === 'SubagentStart' ? [{keys: ['agent']}] : toolHits(event);
+      if (hits.length) {
         const inserted = db.prepare('INSERT OR IGNORE INTO seen VALUES (?,?)').run(event.session_id, id);
-        if (inserted.changes) hits = kind === 'SubagentStart' ? [{keys: ['agent']}] : toolHits(event, s);
+        if (!inserted.changes) hits = [];
       }
     }
     const toolsBefore = s.tools;
