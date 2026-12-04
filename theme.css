@@ -1,0 +1,11 @@
+:root {
+  --c-ground: #14171E; --c-surface: #1B202A; --c-ink: #F2EADB; --c-muted: #B7C0D1;
+  --c-accent: #4F6BFF; --c-accent-ink: #090C12; --c-line: #394253;
+  --c-card: #090C12; --c-card-line: #526078; --c-card-muted: #B7C0D1;
+  --c-bronze: #E0904F; --c-silver: #C9D0DC; --c-gold: #F0BE3C; --c-legendary: #E8D24A;
+  --c-legendary-ring: linear-gradient(90deg, #E0483E, #F0A23A, #E8D24A, #4FB36B, #3D8FD6, #8A5BD6);
+  --p-bg: #14171E; --p-surface: #1B202A; --p-ink: #F2EADB; --p-muted: #B7C0D1;
+  --p-accent: #4F6BFF; --p-accent-ink: #090C12; --p-action: #4F6BFF; --p-action-ink: #090C12;
+  --p-inv-bg: #F2EADB; --p-inv-surface: #F2EADB; --p-inv-ink: #14171E; --p-inv-muted: #1B202A;
+  --p-inv-accent: #14171E; --p-inv-accent-ink: #F2EADB; --p-inv-action: #14171E; --p-inv-action-ink: #F2EADB;
+}
