@@ -39,7 +39,7 @@ The Windows desktop package was OpenAI.Codex 26.1123.12889.0. The two desktop-cr
 
 After the owner reviewed and trusted all three project hooks through the terminal hook menu, the first desktop chat used `apply_patch` to change `before` to `after`. The database recorded Hello, World, First Draft, and the session-resume award, for 30 points total. The second desktop chat changed `after` to `done`. Reopening the database showed two edits and the same three awards with unchanged original unlock timestamps; no duplicate award was recorded.
 
-The sample and database have been independently read back on remotehost. No reset or repeat edit is needed. Native visual notice placement was not confirmed by the recorded checks. The two saved desktop chats can be inspected for message appearance and repetition without rerunning the fixture.
+The sample and database have been independently read back on remotehost. No reset or repeat edit is needed. Screenshots of the saved first test chat showed neither Hello, World nor First Draft in the conversation or in the expanded activity shown. Live notice display was not captured. The saved trophy case and the companion remain the verified ways to see earned awards on this setup.
 
 ## Live Windows companion and demo
 
