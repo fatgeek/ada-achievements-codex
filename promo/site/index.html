@@ -149,21 +149,21 @@
       <div class="grid grid--top split">
         <div class="span-5 stack-4">
           <h2 id="character-h">Your own character on every achievement badge</h2>
-          <p>Describe a character, make one picture per achievement, and the included script builds both badge styles. This Paper Automata edition uses that same custom-badge system. Missing pictures fall back to the approved Ada badges.</p>
+          <p>Describe a character, make one picture per achievement, and the included script builds both badge styles. Here’s a little paper dragon in Ada’s place, from the original pose to its aura and ring badges. Missing pictures fall back to the approved Ada badges.</p>
           <p class="t-small muted">You'll need Python 3 with Pillow and NumPy.</p>
         </div>
         <ol class="steps span-7 start-6">
-          <li>Print one prompt per achievement<code class="cmdline">python3 tools/make_badges.py prompts "a paper-cut engineer in a cobalt jacket"</code></li>
+          <li>Print one prompt per achievement<code class="cmdline">python3 tools/make_badges.py prompts "a small green paper dragon in a cobalt hoodie"</code></li>
           <li>Save each picture as <code>poses/&lt;id&gt;.png</code>, on flat magenta or a transparent background</li>
           <li>Build the badges<code class="cmdline">python3 tools/make_badges.py build poses ~/my-badges</code></li>
           <li>Start the companion with <code>-BadgeDir</code> pointing at that folder</li>
         </ol>
       </div>
-      <div class="grid badge-row badge-row--custom" aria-label="Two Paper Automata poses, each built into an aura badge and a ring badge">
-        <img src="img/pose-code.webp" alt="First Draft pose: Ada with a pencil and paper code card">
+      <div class="grid badge-row badge-row--custom" aria-label="Two green Paper Automata dragon poses, each built into an aura badge and a ring badge">
+        <img src="img/pose-code.webp" alt="First Draft pose: a green paper dragon in a cobalt hoodie with a pencil and code card">
         <img src="img/aura-code.png" alt="The same pose as a bronze aura badge">
         <img src="img/ring-code.png" alt="The same pose as a bronze ring badge">
-        <img src="img/pose-streak7.webp" alt="Week Streak pose before badge assembly">
+        <img src="img/pose-streak7.webp" alt="Week Streak pose: the same green paper dragon holding a torch">
         <img src="img/aura-streak7.png" alt="The same pose as a gold aura badge">
         <img src="img/ring-streak7.png" alt="The same pose as a gold ring badge">
       </div>
