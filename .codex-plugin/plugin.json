@@ -1,0 +1,15 @@
+{
+  "name": "ada-achievements-codex",
+  "version": "0.1.0",
+  "description": "Local achievements for Codex CLI with a saved trophy case.",
+  "hooks": "./cli/hooks.json",
+  "interface": {
+    "displayName": "Ada's Achievements for Codex",
+    "shortDescription": "Local coding achievements",
+    "developerName": "fatgeek",
+    "capabilities": [],
+    "brandColor": "#4F6BFF",
+    "composerIcon": "./art/paper-automata/badges/aura/completionist.png",
+    "logo": "./art/paper-automata/badges/aura/completionist.png"
+  }
+}

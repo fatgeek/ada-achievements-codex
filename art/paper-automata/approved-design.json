@@ -1,0 +1,45 @@
+{
+  "approved_date": "2026-12-03",
+  "character_style": "Paper Automata",
+  "badge_styles": [
+    "aura",
+    "ring"
+  ],
+  "pose_count": 50,
+  "badge_count": 100,
+  "reuse": "Original Claude ring frames and aura builder unchanged",
+  "badge_directory": "art/paper-automata/badges",
+  "badge_manifest": "art/paper-automata/badge-checks.json",
+  "highlight": "#4F6BFF",
+  "highlight_applies_to": [
+    "popup border",
+    "popup glow",
+    "achievement unlocked heading",
+    "points",
+    "toast border and star"
+  ],
+  "tier_colors": "Preserve bronze, silver, gold and prismatic badge artwork",
+  "demo": {
+    "source": "promo/UnlockDemo.jsx",
+    "format": "16-second Remotion popup demonstration, reusing Claude timing and original chime",
+    "badges": "Selected Paper Automata aura badges",
+    "chime_sha256": "ccb1bcd64480fb61e29f294f9e7614eee4478c1cc58807e6c988b0563a2e675f",
+    "final_export": "pending Windows Remotion route",
+    "current_preview_id": "54503adc75d24a2e801d8060ac900733",
+    "current_preview_url": "https://example.com/preview"
+  },
+  "host_accent": "Personal accent lookup remains unverified; approved cobalt is the explicit default",
+  "workflow": "Local development only; defer GitHub until near release",
+  "featured_achievements": {
+    "code": {
+      "title": "First Draft",
+      "description": "Edited your first file.",
+      "art": "Ada with a pencil and code card; bronze aura or ring"
+    },
+    "bash100": {
+      "title": "Shell Collector",
+      "description": "Ran 100 shell commands.",
+      "art": "Frazzled Ada holding a seashell; silver aura or ring"
+    }
+  }
+}

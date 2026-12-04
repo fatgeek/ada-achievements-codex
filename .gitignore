@@ -1,0 +1,11 @@
+# Written by Claude Code when the mod loads
+.claude-plugin/types/
+node_modules/
+__pycache__/
+art/
+
+# Local achievement progress and SQLite sidecars
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal

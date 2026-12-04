@@ -1,0 +1,236 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {mkdtempSync, readFileSync, existsSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawn, spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {openStore, handleEvent, readState} from './store.mjs';
+import {resultStatus, commandHash} from './events.mjs';
+import {CATALOG} from '../hooks/catalog.ts';
+
+const main = fileURLToPath(new URL('./main.mjs', import.meta.url));
+const flags = ['--experimental-strip-types', '--disable-warning=ExperimentalWarning'];
+const day = new Date('2026-12-03T12:00:00');
+const temp = () => join(mkdtempSync(join(tmpdir(), 'ada-cli-test-')), 'progress.sqlite');
+const start = (session = 'one', source = 'startup') => ({hook_event_name: 'SessionStart', session_id: session, source});
+const tool = (name, input, response, id = 'tool-1', session = 'one') => ({hook_event_name: 'PostToolUse', session_id: session, tool_use_id: id, tool_name: name, tool_input: input, tool_response: response});
+const patch = (id = 'edit-1', session = 'one', paths = ['hello.ts']) => tool('apply_patch', {command: '*** Begin Patch\n' + paths.map(path => `*** Add File: ${path}\n+hello`).join('\n') + '\n*** End Patch'}, 'Success. Updated the following files:\nA hello.ts', id, session);
+const progress = db => readState(db, 'progress', {});
+function run(command, database, input) {
+  const result = spawnSync(process.execPath, [...flags, main, command, database], {input: input && JSON.stringify(input), encoding: 'utf8'});
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout;
+}
+
+test('session, edit and trophy survive reopening; duplicate callbacks announce nothing', () => {
+  const path = temp();
+  let db = openStore(path);
+  assert(handleEvent(db, start(), day).includes('hello'));
+  assert.deepEqual(handleEvent(db, patch(), day), ['code']);
+  assert.deepEqual(handleEvent(db, patch(), day), []);
+  db.close();
+  db = openStore(path);
+  assert.equal(progress(db).counts.edit, 1);
+  assert(progress(db).unlocked.hello && progress(db).unlocked.code);
+  db.close();
+  assert.match(run('trophies', path), /2\/50/);
+  assert.match(run('trophies', path), /First Draft/);
+});
+
+test('native JSON messages appear once; malformed events do not create a database', () => {
+  const path = temp();
+  assert.match(JSON.parse(run('hook', path, patch())).systemMessage, /First Draft/);
+  assert.deepEqual(JSON.parse(run('hook', path, patch())), {});
+  const missing = temp();
+  const output = JSON.parse(run('hook', missing, {...patch(), session_id: ''}));
+  assert.match(output.systemMessage, /invalid session_id/);
+  assert(!existsSync(missing));
+  const invalid = spawnSync(process.execPath, [...flags, main, 'hook', missing], {input: '{"private":"do-not-echo-this",', encoding: 'utf8'});
+  assert(!invalid.stdout.includes('do-not-echo-this'));
+  assert(!existsSync(missing));
+});
+
+test('failed and denied tools do not award; successful retry does, without storing the command', () => {
+  const path = temp();
+  const db = openStore(path);
+  const command = 'pytest --api-key=private-value';
+  assert.deepEqual(handleEvent(db, tool('Bash', {command}, {exit_code: 1}, 'failed'), day), []);
+  assert.deepEqual(handleEvent(db, tool('Bash', {command}, {deny: 'no'}, 'denied'), day), []);
+  const ids = handleEvent(db, tool('Bash', {command}, {exit_code: 0}, 'passed'), day);
+  assert(ids.includes('test') && ids.includes('comeback'));
+  assert.equal(progress(db).counts.bash, 1);
+  db.close();
+  assert(!readFileSync(path).includes(Buffer.from('private-value')));
+});
+
+test('pending and unknown shell results earn nothing and do not consume the completion id', () => {
+  const db = openStore(temp());
+  const input = {command: 'npm test'};
+  assert.deepEqual(handleEvent(db, tool('Bash', input, {session_id: 123}, 'same'), day), []);
+  assert.deepEqual(handleEvent(db, tool('Bash', input, {output: 'unknown shape'}, 'same'), day), []);
+  assert(handleEvent(db, tool('Bash', input, {exit_code: 0}, 'same'), day).includes('test'));
+  assert.equal(progress(db).counts.bash, 1);
+  db.close();
+});
+
+test('a denied command does not arm Comeback Kid', () => {
+  const db = openStore(temp());
+  const input = {command: 'npm test'};
+  handleEvent(db, tool('Bash', input, {deny: 'refused'}, 'denied'), day);
+  assert.deepEqual(readState(db, 'session:one', {}).failed, []);
+  const ids = handleEvent(db, tool('Bash', input, {exit_code: 0}, 'allowed'), day);
+  assert(ids.includes('test'));
+  assert(!ids.includes('comeback'));
+  db.close();
+});
+
+test('supported output envelopes discriminate success and errors', () => {
+  assert.equal(resultStatus({metadata: {exit_code: 0}}, 'apply_patch'), true);
+  assert.equal(resultStatus({exitCode: 3}, 'Bash'), false);
+  assert.equal(resultStatus('Process exited with code 0\nOutput: ok', 'Bash'), true);
+  assert.equal(resultStatus('Process exited with code 2', 'Bash'), false);
+  assert.equal(resultStatus({isError: true, content: []}, 'mcp__test__tool'), false);
+  assert.equal(resultStatus({content: [{type: 'text', text: 'ok'}]}, 'mcp__test__tool'), true);
+});
+
+test('a multi-file patch counts files and extensions but only one tool; Codex paths map to existing IDs', () => {
+  const db = openStore(temp());
+  const ids = handleEvent(db, patch('many', 'one', ['AGENTS.md', '.codex/config.toml', 'x.ts', 'x.py', 'x.js']), day);
+  assert(ids.includes('claudemd') && ids.includes('settings') && ids.includes('polyglot'));
+  assert.equal(progress(db).counts.edit, 5);
+  assert.equal(readState(db, 'session:one', {}).tools, 1);
+  assert.equal(progress(db).exts.length, 5);
+  db.close();
+});
+
+test('resume and compaction preserve the session and do not inflate the session count', () => {
+  const db = openStore(temp());
+  handleEvent(db, start(), day);
+  handleEvent(db, patch(), day);
+  assert(handleEvent(db, start('one', 'resume'), day).includes('fork'));
+  assert.deepEqual(handleEvent(db, start('one', 'resume'), day), []);
+  assert.deepEqual(handleEvent(db, start('one', 'compact'), day), []);
+  assert.equal(progress(db).counts.session, 1);
+  assert.equal(readState(db, 'session:one', {}).tools, 1);
+  db.close();
+});
+
+test('Codex plugin, prompt and worktree paths map from relative patch paths', () => {
+  const db = openStore(temp());
+  const ids = handleEvent(db, patch('codex-paths', 'one', ['.codex/plugins/demo/mcp.json', '.codex/prompts/ship.md', '.codex/worktrees/fix/x.ts']), day);
+  assert(ids.includes('mod') && ids.includes('slashcmd') && ids.includes('worktree'));
+  assert(!ids.includes('memory'));
+  db.close();
+});
+
+test('work after midnight extends the streak and separate chats retain both sets of counts', () => {
+  const db = openStore(temp());
+  handleEvent(db, start(), day);
+  handleEvent(db, patch('two', 'two'), new Date('2026-12-04T12:00:00'));
+  assert.deepEqual(progress(db).days, ['2026-12-03', '2026-12-04']);
+  assert.equal(progress(db).counts.session, 1);
+  assert.equal(progress(db).counts.edit, 1);
+  db.close();
+});
+
+test('a launched subagent counts once even when its tool completion arrives too', () => {
+  const db = openStore(temp());
+  const event = {hook_event_name: 'SubagentStart', session_id: 'one', agent_id: 'child'};
+  assert(handleEvent(db, event, day).includes('agent'));
+  assert.deepEqual(handleEvent(db, event, day), []);
+  handleEvent(db, tool('spawn_agent', {}, {agent_id: 'child'}, 'spawn'), day);
+  assert.equal(progress(db).counts.agent, 1);
+  assert.equal(readState(db, 'session:one', {}).agents, 1);
+  db.close();
+});
+
+test('a corrupted saved value is not overwritten or replaced by empty progress', () => {
+  const db = openStore(temp());
+  db.prepare('INSERT INTO state VALUES (?,?)').run('progress', '{not-json');
+  assert.throws(() => handleEvent(db, patch(), day));
+  assert.equal(db.prepare('SELECT value FROM state WHERE key=?').get('progress').value, '{not-json');
+  assert.equal(db.prepare('SELECT count(*) AS n FROM seen').get().n, 0);
+  db.close();
+});
+
+test('parallel hook processes preserve every edit and announce First Draft once', async () => {
+  const path = temp();
+  openStore(path).close();
+  const runChild = i => new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [...flags, main, 'hook', path], {stdio: ['pipe', 'pipe', 'pipe']});
+    let out = '', err = '';
+    child.stdout.on('data', chunk => { out += chunk; });
+    child.stderr.on('data', chunk => { err += chunk; });
+    child.on('error', reject);
+    child.on('close', code => code === 0 ? resolve(JSON.parse(out)) : reject(new Error(err)));
+    child.stdin.end(JSON.stringify(patch(`edit-${i}`, `chat-${i}`)));
+  });
+  const results = await Promise.all(Array.from({length: 12}, (_, i) => runChild(i)));
+  assert.equal(results.filter(result => result.systemMessage?.includes('First Draft')).length, 1);
+  assert(!results.some(result => result.systemMessage?.includes('could not save')));
+  const db = openStore(path);
+  assert.equal(progress(db).counts.edit, 12);
+  db.close();
+});
+
+test('the shared catalog and approved custom badge outputs cover the same 50 IDs', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../art/paper-automata/badge-checks.json', import.meta.url), 'utf8'));
+  assert.equal(CATALOG.length, 50);
+  for (const row of CATALOG) {
+    for (const style of ['aura', 'ring']) assert(manifest.some(file => file.file.endsWith(`/${style}/${row.id}.png`)));
+  }
+  assert.notEqual(commandHash('private-a'), commandHash('private-b'));
+});
+
+test('Codex compatibility packaging selects CLI hooks and existing badge assets', () => {
+  const root = new URL('../', import.meta.url);
+  const codex = JSON.parse(readFileSync(new URL('.codex-plugin/plugin.json', root), 'utf8'));
+  const marketplace = JSON.parse(readFileSync(new URL('.agents/plugins/marketplace.json', root), 'utf8'));
+  assert.equal(marketplace.plugins[0].name, codex.name);
+  assert(!existsSync(new URL('plugin.json', root)));
+  const hooks = JSON.parse(readFileSync(new URL(codex.hooks, root), 'utf8'));
+  assert.deepEqual(Object.keys(hooks.hooks).sort(), ['PostToolUse', 'SessionStart', 'SubagentStart']);
+  for (const groups of Object.values(hooks.hooks)) {
+    assert.equal(groups[0].hooks[0].command, '"${PLUGIN_ROOT}/bin/ada" hook');
+  }
+  assert(existsSync(new URL(codex.interface.logo, root)));
+});
+
+test('an existing non-SQLite file survives a failed hook', () => {
+  const path = temp();
+  writeFileSync(path, 'existing data');
+  const output = JSON.parse(run('hook', path, patch()));
+  assert.match(output.systemMessage, /could not save/);
+  assert.equal(readFileSync(path, 'utf8'), 'existing data');
+});
+
+test('prepare preserves edits and progress and refuses to replace a modified hook file', () => {
+  const root = mkdtempSync(join(tmpdir(), 'ada-prepare-test-'));
+  mkdirSync(join(root, 'cli'));
+  mkdirSync(join(root, 'hooks'));
+  for (const file of ['main.mjs', 'store.mjs', 'events.mjs']) copyFileSync(new URL(file, import.meta.url), join(root, 'cli', file));
+  copyFileSync(new URL('../hooks/catalog.ts', import.meta.url), join(root, 'hooks/catalog.ts'));
+  const prepare = () => spawnSync(process.execPath, [...flags, join(root, 'cli/main.mjs'), 'prepare'], {encoding: 'utf8'});
+  assert.equal(prepare().status, 0);
+  const workspace = join(root, 'art/cli-smoke');
+  writeFileSync(join(workspace, 'sample.txt'), 'my edit\n');
+  writeFileSync(join(workspace, 'progress.sqlite'), 'preserve me');
+  assert.equal(prepare().status, 0);
+  assert.equal(readFileSync(join(workspace, 'sample.txt'), 'utf8'), 'my edit\n');
+  assert.equal(readFileSync(join(workspace, 'progress.sqlite'), 'utf8'), 'preserve me');
+  const hooks = join(workspace, '.codex/hooks.json');
+  writeFileSync(hooks, '{"my_custom_hook":true}');
+  assert.equal(prepare().status, 1);
+  assert.equal(readFileSync(hooks, 'utf8'), '{"my_custom_hook":true}');
+});
+
+test('plan, question and MCP media completions use the shared achievements', () => {
+  const db = openStore(temp());
+  assert(handleEvent(db, tool('update_plan', {}, 'ok', 'plan'), day).includes('plan'));
+  assert(handleEvent(db, tool('request_user_input', {}, {answers: {}}, 'ask'), day).includes('ask'));
+  assert(handleEvent(db, tool('mcp__kie__generate_image', {}, {content: []}, 'image'), day).includes('image'));
+  assert.deepEqual(handleEvent(db, tool('mcp__kie__generate_video', {}, {isError: true}, 'video'), day), []);
+  assert.equal(progress(db).counts.media, 1);
+  db.close();
+});

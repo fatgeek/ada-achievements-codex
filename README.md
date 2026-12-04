@@ -1,0 +1,75 @@
+# Ada's Achievements for Codex
+
+A local prototype for Codex CLI on Linux. Earn achievements while you work and inspect your saved trophy case. Development stays local until release.
+
+The terminal adapter reuses the original 50-achievement catalog, with Codex names for `AGENTS.md`, settings, plugins, and custom prompts. It handles session starts and resumes, successful shell commands, file patches, subagent launches, and observable local tool calls.
+
+Unlocks appear through Codex's native hook messages. The trophy listing uses cobalt blue (`#4F6BFF`) when the terminal supports color. The approved Paper Automata badges and popup demo are saved for the Windows presentation adapter.
+
+<img src="art/paper-automata/badges/aura/code.png" width="180" alt="Paper Automata First Draft badge with a bronze aura"> <img src="art/paper-automata/badges/ring/code.png" width="180" alt="The same badge in a bronze medal ring">
+
+## Try it on remotehost
+
+Requires Codex CLI with lifecycle hooks and Node 22.13+. The launcher uses remotehost's existing `/usr/local/bin/node`; other Linux installations use `node` on `PATH`. No new runtime packages are required.
+
+```bash
+cd /home/me/ada-achievements-codex
+./bin/ada prepare
+codex --cd /home/me/ada-achievements-codex/art/cli-smoke
+```
+
+Review the three Ada commands in `/hooks`, trust them, and start a fresh session in that folder. In an empty test workspace, ask Codex to use `apply_patch` to change `sample.txt` from `before` to `after`; this should unlock **First Draft**. The existing remotehost workspace has already passed this test and now contains `again`. See [the test checklist and results](docs/CLI-TEST.md) before repeating it.
+
+Read the isolated test progress:
+
+```bash
+./bin/ada trophies art/cli-smoke/progress.sqlite
+```
+
+Re-running `prepare` preserves the sample file and progress. It refuses to overwrite a hook file you have modified.
+
+## Local plugin installation
+
+After the isolated test, install from this checkout to track ordinary terminal sessions:
+
+```bash
+codex plugin marketplace add /home/me/ada-achievements-codex
+codex plugin add ada-achievements-codex@ada-local
+```
+
+Restart Codex, review the three plugin hooks with `/hooks`, and restart once more to test the session-start event. The bundled `achievements` skill can read the trophy case when asked. From the shell:
+
+```bash
+/home/me/ada-achievements-codex/bin/ada trophies
+/home/me/ada-achievements-codex/bin/ada trophies --json
+```
+
+The package uses `.codex-plugin/plugin.json` for compatibility with CLI 0.169.0. Its hook loader skips hooks declared through the newer portable root manifest format. Local installation copies a snapshot; source edits require a reinstall/version update before retesting the installed package.
+
+## Progress and privacy
+
+Normal progress lives at `~/.local/share/ada-achievements-codex/progress.sqlite`, shared by the hooks and trophy command. The smoke test passes a separate database path. SQLite transactions preserve concurrent updates, and tool-call IDs prevent duplicate awards.
+
+The database stores counters, unlock times, session/tool identifiers, file extensions, SSH hostnames, and hashes of failed commands for retry detection. Command text, patches, tool output, and transcripts are not saved. The adapter makes no network calls. Errors leave existing progress intact and return an informational message without blocking the user's tool.
+
+## Current limits
+
+- The 50 catalog entries are retained, but some milestones lack a reliable Codex event: hosted web search, artifact publishing, memory, skill use, shell-based file reads, and background work. Full Stack and Completionist consequently remain out of reach through the currently supported events alone.
+- Shell and patch awards require a recognized successful completion. Unfamiliar output formats earn nothing until the adapter supports them.
+- The terminal version displays text. Badge images, popup layout, chime, and matching ChatGPT's personal accent setting remain Windows work. `--json` includes approved badge paths for that adapter.
+- The files in `hooks/` are the inherited Claude implementation and shared catalog. Codex loads `cli/hooks.json` instead. The inherited screenshots depict Claude and are not evidence of Codex UI behavior. The demo source is in `promo/`.
+
+## Checks
+
+```bash
+/usr/local/bin/node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs
+claude plugin test /home/me/ada-achievements-codex
+```
+
+The CLI tests cover persistence, concurrency, duplicate delivery, failures, corruption preservation, event mapping, packaging, and test preparation. The second command exercises the inherited Claude tests using their own runner. Live notices, patch awards, persistence, and duplicate suppression passed in a remotehost terminal on CLI 0.169.0; the Windows display remains unchecked. See [the recorded result](docs/CLI-TEST.md#live-terminal-result--december-3-2026).
+
+Based on [Ada's Achievements for Claude](https://github.com/fatgeek/ada-achievements-claude), under the included MIT license. Badge tooling and the existing rings/auras are retained; custom badge generation still uses `tools/make_badges.py`. The Codex art is in `art/paper-automata/badges/` and the README demo source is in `promo/`.
+
+Hook behavior and installation references: [Codex hooks](https://learn.chatgpt.com/docs/hooks), [plugin packaging](https://developers.openai.com/plugins/build/plugins). Hook-bearing plugins currently require manual distribution and are not eligible for the public OpenAI plugin directory; a public GitHub source repository is a separate decision.
+
+Unofficial community project; not affiliated with or endorsed by OpenAI or Anthropic.
