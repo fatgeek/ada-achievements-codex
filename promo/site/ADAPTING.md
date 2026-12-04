@@ -8,8 +8,8 @@ The site inherits the Claude edition's page structure, badge case and Remotion h
 | Host names, local install commands, hero badges and asset paths | `config.js` |
 | Achievement rules, IDs and display text | `../../hooks/catalog.ts`, used directly by the CLI and site |
 | Badge art | `CONFIG.badgeSrc`, with `aura/<id>.png` and `ring/<id>.png` |
-| Hero character | `CONFIG.heroImage`; the current image reuses the original Kie.ai Paper Automata wave through `tools/make_badges.py`'s cutout helper |
-| Hero bubble alignment and animation | `HeroUnlock.jsx` |
+| Hero character | `CONFIG.heroImage`; the current image is the Kie.ai Paper Automata wave with the speech bubble removed, exported through `tools/make_badges.py`'s cutout helper |
+| Comic DING burst and animation | `HeroUnlock.jsx` |
 | Companion, settings, limits and install prose | `index.html` |
 | Verified video | `CONFIG.demoSrc`; the build copies the existing Windows export unchanged |
 

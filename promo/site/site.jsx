@@ -18,7 +18,7 @@ const Hero = ({box}) => {
   const [n, setN] = useState(0);
   const a = ach(CONFIG.heroIds[n % CONFIG.heroIds.length]);
   // The composition takes the stage's own shape: wide on a desktop, the narrow layout on a tall phone stage.
-  const narrow = box.width / box.height < 1.2;
+  const narrow = box.width < 640 || box.width / box.height < 1.2;
   const w = narrow ? HERO_NARROW.w : HERO.w, h = Math.max(Math.round(w * box.height / box.width), narrow ? 520 : 480);
   useEffect(() => {
     const p = ref.current;
@@ -26,11 +26,11 @@ const Hero = ({box}) => {
     p.setVolume(VOLUME);
     if (reduced) p.seekTo(HERO.frames - 1);
     const btn = document.querySelector('[data-hero-sound]');
-    const go = () => { setN(x => x + 1); p.unmute(); p.setVolume(VOLUME); p.seekTo(0); p.play(); };
+    const go = () => { if (!reduced) setN(x => x + 1); p.unmute(); p.setVolume(VOLUME); p.seekTo(0); p.play(); };
     btn?.addEventListener('click', go);
     return () => btn?.removeEventListener('click', go);
   }, []);
-  return <Player ref={ref} component={HeroUnlock} inputProps={{a, t: THEME, ada: CONFIG.heroImage, badge: badge(a.id), chime: 'chime.wav', layout: narrow ? 'narrow' : 'wide'}}
+  return <Player ref={ref} component={HeroUnlock} inputProps={{a, t: THEME, ada: CONFIG.heroImage, badge: badge(a.id), chime: 'chime.wav', layout: narrow ? 'narrow' : 'wide', reducedMotion: reduced}}
     durationInFrames={HERO.frames} fps={HERO.fps} compositionWidth={w} compositionHeight={h}
     initiallyMuted autoPlay={!reduced} moveToBeginningWhenEnded={false} style={{width: '100%', height: '100%'}} acknowledgeRemotionLicense numberOfSharedAudioTags={2}/>;
 };

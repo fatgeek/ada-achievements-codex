@@ -7,9 +7,9 @@ export const HERO = {fps: 30, frames: 105, w: 1280, h: 566};
 export const HERO_NARROW = {...HERO, w: 720, h: 830};   // phones: the banner on top, the character under it
 // Positions from the composition's height, so the page can size the stage to whatever box it gets.
 const LAYOUT = {
-  // Ada is sized to the stage height so her head and bubble always fit; the aura is centred on her.
-  wide: h => { const s = Math.min(600, h - 6); return {ada: [60, h - s + 6, s], banner: [640, h / 2 - 69, 600]}; },
-  narrow: h => { const s = Math.min(600, h - 200); return {ada: [(720 - s) / 2 + 30, h - s + 6, s], banner: [30, 34, 660]}; },
+  // Ada and the small comic chime fit above the banner; the aura is centred on her.
+  wide: h => { const s = Math.min(500, h - 90); return {ada: [60, h - s - 12, s], banner: [640, h / 2 - 69, 600]}; },
+  narrow: h => { const s = Math.min(520, h - 230); return {ada: [(720 - s) / 2 - 30, h - s - 12, s], banner: [30, 34, 660]}; },
 };
 const U = 18;          // unlock frame: the chime starts here
 
@@ -51,20 +51,27 @@ const Ada = ({f, ada, t, at}) => {
   return <div style={{position: 'absolute', left: at[0], top: at[1], width: at[2], height: at[2], translate: `0 ${y}px`, rotate: `${r}deg`,
     transformOrigin: '50% 100%'}}>
     <Img src={ada} style={{width: '100%', height: '100%'}}/>
-    <Bubble f={f} t={t} size={at[2]}/>
   </div>;
 };
 
-// Words inside the paper pose's speech bubble, centred near 82% / 19% of the cutout.
-const Bubble = ({f, t, size}) => {
-  const {fps} = useVideoConfig();
-  const pop = spring({frame: f - U, fps, config: {damping: 12, stiffness: 220}});
-  return <div style={{position: 'absolute', left: '66%', top: '9%', width: '32%', height: '20%', display: 'flex',
-    alignItems: 'center', justifyContent: 'center', fontFamily: DISPLAY}}>
-    {f >= U
-      ? <span style={{fontSize: size * 0.068, color: t.bubble, scale: String(pop)}}>DING!</span>
-      : <span style={{fontSize: size * 0.055, color: t.bubbleIdle, letterSpacing: '0.12em'}}>...</span>}
-  </div>;
+// A single comic beat with the chime, then a still hold. No speech bubble or idle dots.
+const Ding = ({f, t, at}) => {
+  if (f < U) return null;
+  const pop = interpolate(f, [U, U + 6, U + 14], [0.72, 1.04, 1], {...clamp, easing: Easing.out(Easing.quad)});
+  const tilt = ease(f, U, U + 14, -12, -6);
+  const ticks = interpolate(f, [U, U + 3, U + 14], [0, 0.75, 0], clamp);
+  const size = at[2];
+  return <svg data-ding-effect viewBox="0 0 240 160" aria-hidden="true" style={{position: 'absolute',
+    left: at[0] + size * 0.78, top: at[1] + size * 0.04, width: size * 0.31, height: size * 0.21,
+    overflow: 'visible', scale: String(pop), rotate: `${tilt}deg`, opacity: ease(f, U, U + 3, 0, 1)}}>
+    <g fill="none" stroke={t.accent} strokeWidth="3" strokeLinecap="round" opacity={ticks}>
+      <path d="M20 12 12 2M224 18 235 10M233 135 242 141"/>
+    </g>
+    <path d="M22 63 10 39 53 43 63 16 99 33 132 14 149 38 196 30 191 58 226 73 205 91 218 120 176 116 161 142 132 124 96 141 82 119 37 126 42 97 15 92Z"
+      fill={t.ink} stroke={t.accent} strokeWidth="3" strokeLinejoin="round"/>
+    <text x="120" y="81" textAnchor="middle" dominantBaseline="middle" fill={t.accentInk}
+      fontFamily={DISPLAY} fontSize="45" fontWeight="400" letterSpacing="1">DING!</text>
+  </svg>;
 };
 
 // The chime made visible: three rings leave the badge, staggered, and fade.
@@ -100,13 +107,15 @@ const Banner = ({f, a, badge, t, at}) => {
 };
 
 // props: a = {id, tier, title, blurb, points}; t = THEME; ada, badge, chime are asset URLs.
-export const HeroUnlock = ({a, t, ada, badge, chime, layout = 'wide'}) => {
-  const f = useCurrentFrame();
+export const HeroUnlock = ({a, t, ada, badge, chime, layout = 'wide', reducedMotion = false}) => {
+  const frame = useCurrentFrame();
+  const f = reducedMotion ? HERO.frames - 1 : frame;
   const {height} = useVideoConfig();
   const L = LAYOUT[layout](height), c = PAD + BADGE / 2;
   return <AbsoluteFill style={{background: t.ground, overflow: 'hidden'}}>
     <Aura tier={a.tier} f={f} t={t} ada={L.ada}/>
     <Ada f={f} ada={ada} t={t} at={L.ada}/>
+    <Ding f={f} t={t} at={L.ada}/>
     <Rings f={f} color={t.metals[a.tier]} cx={L.banner[0] + 3 + c} cy={L.banner[1] + 3 + c}/>
     <Banner f={f} a={a} badge={badge} t={t} at={L.banner}/>
     <Sequence from={U} durationInFrames={60}><Audio src={chime} volume={0.8}/></Sequence>

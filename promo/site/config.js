@@ -12,7 +12,7 @@ export const CONFIG = {
   badgeGroups: [['Bronze'], ['Silver', 'Gold', 'Legendary']],   // the badge case's tier groups
   badgeSrc: '../art/paper-automata/badges', // relative to promo/
   badgeStyles: ['aura', 'ring'],         // one sub-folder per style: <style>/<id>.png
-  heroImage: 'img/ada-hello.webp',       // the character on the hero stage (its speech bubble at top right)
+  heroImage: 'img/ada-wave.webp',        // the waving paper character, without a speech bubble
   chimeSrc: '../assets/sounds/unlock.wav',
   demoSrc: '../docs/ada-achievements-unlock.mp4',
   heroIds: ['code', 'claudemd', 'mcp', 'mod', 'fork', 'polyglot', 'streak7', 'streak100'],

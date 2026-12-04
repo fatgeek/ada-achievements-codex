@@ -11,8 +11,6 @@ export const THEME = {
   card: '#090C12',         // cobalt text keeps 4.5:1 contrast on the companion card
   cardLine: '#526078',
   cardMuted: '#B7C0D1',
-  bubble: '#4F6BFF',
-  bubbleIdle: '#5A6070',
   metals: { Bronze: '#E0904F', Silver: '#C9D0DC', Gold: '#F0BE3C', Legendary: '#E8D24A' },
   legendary: ['#E0483E', '#F0A23A', '#E8D24A', '#4FB36B', '#3D8FD6', '#8A5BD6'],  // rainbow stops for the Legendary ring
 };
