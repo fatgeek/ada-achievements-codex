@@ -41,8 +41,8 @@ test('test runner regex', async () => {
 })
 
 test('ssh host is parsed', async () => {
-  expect(classify('Bash', { command: 'ssh root@buildbox uptime' }).host).toBe('buildbox')
-  expect(classify('Bash', { command: 'ssh -o BatchMode=yes devbox ls' }).host).toBe('devbox')
+  expect(classify('Bash', { command: 'ssh admin@buildbox uptime' }).host).toBe('buildbox')
+  expect(classify('Bash', { command: 'ssh -o BatchMode=yes webbox ls' }).host).toBe('webbox')
   expect(classify('Bash', { command: 'ls' }).host).toBe(undefined)
 })
 

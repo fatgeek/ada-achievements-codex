@@ -73,6 +73,8 @@ npm run render -- --concurrency=2 --gl=angle --color-space=bt709 --hardware-acce
 
 The export is `promo/out/ada-achievements-unlock.mp4`. The player bundle can also be built with `npm run player` on Bash.
 
+The [local landing page](promo/site/ADAPTING.md) reuses the original site's layout with Paper Automata artwork, cobalt highlights, the full badge gallery and this verified video. From `promo`, run `npm ci` and `npm run site` to build `promo/out/site/`. No site is deployed automatically. See the adaptation guide for its checks and customization points.
+
 ## Local plugin installation
 
 After the isolated test, install from this checkout to track ordinary terminal sessions:
