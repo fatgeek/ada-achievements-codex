@@ -48,7 +48,7 @@ The test database is separate from normal progress. The December 3 verification 
 ## Checked before handoff
 
 - CLI unit/integration tests, including twelve simultaneous hook processes.
-- Inherited Claude tests through `claude plugin test`.
+- Shared catalog rules through the Node test runner (`cli/catalog.test.mjs`).
 - Local installation in a temporary `CODEX_HOME`, without copying account credentials or history.
 - Fresh app-server discovery of the installed `ada-achievements-codex:achievements` skill and three plugin hooks, plus the three prepared project hooks. Hooks remain untrusted until a human reviews them.
 

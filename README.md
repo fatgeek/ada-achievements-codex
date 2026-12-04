@@ -105,16 +105,15 @@ The database stores counters, unlock times, session/tool identifiers, file exten
 - Codex CLI 0.169.0 sends shell hooks plain command output without an exit code. Shell Collector, Green Light, Comeback Kid, and other shell-based milestones therefore remain locked in this client. The alternate shell mode has the same limitation. See [the live shell check](docs/CLI-TEST.md#live-shell-result--december-3-2026).
 - Shell awards require structured completion status; printed status lines or passing-test text are not proof of success. Patch awards require a recognized successful completion.
 - The companion only displays unlocks earned after it starts. The trophy case holds all saved progress.
-- The files in `hooks/` are the inherited Claude implementation and shared catalog. Codex loads `cli/hooks.json` instead. The inherited screenshots depict Claude and are not evidence of Codex UI behavior. The demo source is in `promo/`.
+- The shared catalog is in `hooks/catalog.ts`; Codex loads `cli/hooks.json`. This package contains no Claude installer or runtime entrypoints. The inherited screenshots depict Claude and are not evidence of Codex UI behavior. The demo source is in `promo/`.
 
 ## Checks
 
 ```bash
-/usr/local/bin/node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs
-claude plugin test /home/me/ada-achievements-codex
+node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs cli/catalog.test.mjs
 ```
 
-The CLI tests cover persistence, concurrency, duplicate delivery, failures, corruption preservation, event mapping, packaging, and test preparation. The second command exercises the inherited Claude tests using their own runner. Live notices, real patch awards, persistence, and duplicate suppression passed in a remotehost terminal on CLI 0.169.0. See the [remotehost result](docs/CLI-TEST.md#live-terminal-result--december-3-2026) and the [Windows runtime and desktop checks](docs/GUI-TEST.md).
+The tests cover the shared achievement rules, persistence, concurrency, duplicate delivery, failures, corruption preservation, event mapping, packaging isolation, and test preparation. No Claude installation is needed. Live notices, real patch awards, persistence, and duplicate suppression passed in a remotehost terminal on CLI 0.169.0. See the [remotehost result](docs/CLI-TEST.md#live-terminal-result--december-3-2026) and the [Windows runtime and desktop checks](docs/GUI-TEST.md).
 
 Based on [Ada's Achievements for Claude](https://github.com/fatgeek/ada-achievements-claude), under the included MIT license. Badge tooling and the existing rings/auras are retained; custom badge generation still uses `tools/make_badges.py`. The Codex art is in `art/paper-automata/badges/` and the README demo source is in `promo/`.
 

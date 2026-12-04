@@ -18,7 +18,7 @@ const tool = (name, input, response, id = 'tool-1', session = 'one') => ({hook_e
 const patch = (id = 'edit-1', session = 'one', paths = ['hello.ts']) => tool('apply_patch', {command: '*** Begin Patch\n' + paths.map(path => `*** Add File: ${path}\n+hello`).join('\n') + '\n*** End Patch'}, 'Success. Updated the following files:\nA hello.ts', id, session);
 const progress = db => readState(db, 'progress', {});
 function run(command, database, input) {
-  const result = spawnSync(process.execPath, [...flags, main, command, database], {input: input && JSON.stringify(input), encoding: 'utf8'});
+  const result = spawnSync(process.execPath, [...flags, main, command, database], {input: input === undefined ? undefined : JSON.stringify(input), encoding: 'utf8'});
   assert.equal(result.status, 0, result.stderr);
   return result.stdout;
 }
@@ -43,8 +43,11 @@ test('native JSON messages appear once; malformed events do not create a databas
   assert.match(JSON.parse(run('hook', path, patch())).systemMessage, /First Draft/);
   assert.deepEqual(JSON.parse(run('hook', path, patch())), {});
   const missing = temp();
-  const output = JSON.parse(run('hook', missing, {...patch(), session_id: ''}));
-  assert.match(output.systemMessage, /invalid session_id/);
+  for (const event of [{...patch(), session_id: ''}, start('future', 'future-source'),
+    {...patch(), tool_use_id: ''}, {hook_event_name: 'SubagentStart', session_id: 's'},
+    {hook_event_name: 'FutureEvent'}, null, []]) {
+    assert.deepEqual(JSON.parse(run('hook', missing, event)), {});
+  }
   assert(!existsSync(missing));
   const invalid = spawnSync(process.execPath, [...flags, main, 'hook', missing], {input: '{"private":"do-not-echo-this",', encoding: 'utf8'});
   assert(!invalid.stdout.includes('do-not-echo-this'));
@@ -207,6 +210,9 @@ test('Codex compatibility packaging selects CLI hooks and existing badge assets'
   const marketplace = JSON.parse(readFileSync(new URL('.agents/plugins/marketplace.json', root), 'utf8'));
   assert.equal(marketplace.plugins[0].name, codex.name);
   assert(!existsSync(new URL('plugin.json', root)));
+  for (const path of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'hooks/hooks.json', 'hooks/register.tsx']) {
+    assert(!existsSync(new URL(path, root)), 'Unexpected Claude entrypoint: ' + path);
+  }
   const hooks = JSON.parse(readFileSync(new URL(codex.hooks, root), 'utf8'));
   assert.deepEqual(Object.keys(hooks.hooks).sort(), ['PostToolUse', 'SessionStart', 'SubagentStart']);
   for (const groups of Object.values(hooks.hooks)) {

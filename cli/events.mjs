@@ -73,11 +73,11 @@ export function toolHits(event, session) {
 }
 
 export function validateEvent(event) {
-  if (!event || typeof event !== 'object' || Array.isArray(event)) throw new Error('Expected a hook event object');
+  if (!event || typeof event !== 'object' || Array.isArray(event)) return false;
   if (!['SessionStart', 'PostToolUse', 'SubagentStart'].includes(event.hook_event_name)) return false;
-  if (typeof event.session_id !== 'string' || !event.session_id || event.session_id.length > 512) throw new Error('Missing or invalid session_id');
-  if (event.hook_event_name === 'SessionStart' && !['startup', 'resume', 'clear', 'compact', 'fork'].includes(event.source)) throw new Error('Invalid session source');
-  if (event.hook_event_name === 'PostToolUse' && (typeof event.tool_use_id !== 'string' || !event.tool_use_id)) throw new Error('Missing tool_use_id');
-  if (event.hook_event_name === 'SubagentStart' && (typeof event.agent_id !== 'string' || !event.agent_id)) throw new Error('Missing agent_id');
+  if (typeof event.session_id !== 'string' || !event.session_id || event.session_id.length > 512) return false;
+  if (event.hook_event_name === 'SessionStart' && !['startup', 'resume', 'clear', 'compact', 'fork'].includes(event.source)) return false;
+  if (event.hook_event_name === 'PostToolUse' && (typeof event.tool_use_id !== 'string' || !event.tool_use_id)) return false;
+  if (event.hook_event_name === 'SubagentStart' && (typeof event.agent_id !== 'string' || !event.agent_id)) return false;
   return true;
 }
