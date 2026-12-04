@@ -59,18 +59,15 @@ const Ding = ({f, t, at}) => {
   if (f < U) return null;
   const pop = interpolate(f, [U, U + 6, U + 14], [0.72, 1.04, 1], {...clamp, easing: Easing.out(Easing.quad)});
   const tilt = ease(f, U, U + 14, -12, -6);
-  const ticks = interpolate(f, [U, U + 3, U + 14], [0, 0.75, 0], clamp);
   const size = at[2];
   return <svg data-ding-effect viewBox="0 0 240 160" aria-hidden="true" style={{position: 'absolute',
     left: at[0] + size * 0.78, top: at[1] + size * 0.04, width: size * 0.31, height: size * 0.21,
     overflow: 'visible', scale: String(pop), rotate: `${tilt}deg`, opacity: ease(f, U, U + 3, 0, 1)}}>
-    <g fill="none" stroke={t.accent} strokeWidth="3" strokeLinecap="round" opacity={ticks}>
-      <path d="M20 12 12 2M224 18 235 10M233 135 242 141"/>
+    <g fill={t.ink} stroke={t.accent} strokeWidth="5" strokeLinejoin="round" paintOrder="stroke fill">
+      <path data-ding-tail d="M46 91 Q22 116 -28 141 Q2 108 14 80Z"/>
+      <text x="120" y="81" textAnchor="middle" dominantBaseline="middle"
+        fontFamily={DISPLAY} fontSize="64" fontWeight="400" letterSpacing="1" transform="skewX(-8)">DING!</text>
     </g>
-    <path d="M22 63 10 39 53 43 63 16 99 33 132 14 149 38 196 30 191 58 226 73 205 91 218 120 176 116 161 142 132 124 96 141 82 119 37 126 42 97 15 92Z"
-      fill={t.ink} stroke={t.accent} strokeWidth="3" strokeLinejoin="round"/>
-    <text x="120" y="81" textAnchor="middle" dominantBaseline="middle" fill={t.accentInk}
-      fontFamily={DISPLAY} fontSize="45" fontWeight="400" letterSpacing="1">DING!</text>
   </svg>;
 };
 

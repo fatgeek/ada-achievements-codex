@@ -14,7 +14,7 @@ Progress lives in local SQLite, with transactions and duplicate suppression. Hoo
 
 Paper Automata Ada: black bob, round glasses, freckles, cobalt jacket, cream shirt and tool belt, built from layered paper. The approved Kie.ai art supplies 50 poses and 100 aura/ring badges. Existing metallic rings and auras stay unchanged. Cobalt #4F6BFF identifies popup borders, points and the achievement-unlocked heading; tier metals remain distinct. Personal ChatGPT accent access is unverified.
 
-The landing page inherits the Claude edition's layout, local Work Sans headings and controls, Bowlby One wordmark/comic accents, and JetBrains Mono code, badge gallery and Remotion hero. Its dark ink ground and paper-colored text support the cobalt artwork. A small cream/cobalt comic DING burst appears once with the unlock, replacing the speech bubble. Sound starts after interaction at 15% player volume; reduced motion holds the hero's completed frame.
+The landing page inherits the Claude edition's layout, local Work Sans headings and controls, Bowlby One wordmark/comic accents, and JetBrains Mono code, badge gallery and Remotion hero. Its dark ink ground and paper-colored text support the cobalt artwork. Cream DING lettering with a cobalt outline and a small tail pointing toward Ada appears once with the unlock; no bubble or burst surrounds it. Sound starts after interaction at 15% player volume; reduced motion holds the hero's completed frame.
 
 ## Presentation and distribution
 
