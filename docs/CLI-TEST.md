@@ -1,6 +1,6 @@
 # remotehost terminal test
 
-Use this checklist when back at the computer. Run Codex on remotehost through Windows Terminal's existing SSH alias. The Windows desktop adaptation can follow after this check.
+Use this checklist when back at the computer. Run Codex on remotehost through Windows Terminal's existing SSH alias. Use the [desktop checklist](GUI-TEST.md) for the Windows Codex client.
 
 The existing remotehost workspace has completed this first-run sequence. To repeat a quick edit check now, ask for `again` to become `next`; the two existing awards should not announce again. The original sequence below describes an empty test workspace.
 
@@ -52,7 +52,7 @@ The test database is separate from normal progress. The December 3 verification 
 - Local installation in a temporary `CODEX_HOME`, without copying account credentials or history.
 - Fresh app-server discovery of the installed `ada-achievements-codex:achievements` skill and three plugin hooks, plus the three prepared project hooks. Hooks remain untrusted until a human reviews them.
 
-Initial preflight used no model turns. Custom badge display, sound, Windows launching, and personal accent matching are not implemented by this terminal adapter. Shell-based edits and hosted web searches are not reliably observable as file/search achievements.
+Initial preflight used no model turns. The Windows launcher and standalone popup are covered in the [Windows checks](GUI-TEST.md#windows-local-runtime-checks). Shell-based edits and hosted web searches are not reliably observable as file/search achievements.
 
 ## Live terminal result — December 3, 2026
 
@@ -80,4 +80,4 @@ Temporary diagnostics recorded field shapes and a fixed nonsecret probe only. Th
 
 Reuse `hooks/catalog.ts` for rules, the transactional `cli/store.mjs` for progress, and `cli/events.mjs` for supported event mapping. `bin/ada trophies --json` supplies IDs, tiers, unlock timestamps, and aura/ring badge paths. The approved cobalt color is `#4F6BFF`; badge tier metals stay unchanged. `promo/UnlockDemo.jsx` and `art/paper-automata/approved-design.json` preserve the approved popup reference.
 
-Adapt the launcher and presentation for Windows after this terminal check. Native hook messages alone do not provide custom popup styling or sound. Keep development local; GitHub publishing remains deferred.
+Windows-local Codex uses the `commandWindows` hooks with `bin/ada.cmd`. The standalone `bin/ada-popup.ps1` provides badge styling and sound for Windows-local and remotehost trophy cases.

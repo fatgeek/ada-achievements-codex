@@ -1,10 +1,10 @@
 # Ada's Achievements for Codex
 
-A local prototype for Codex CLI on Linux. Earn achievements while you work and inspect your saved trophy case. Development stays local until release.
+Earn Codex achievements and inspect your saved trophy case. The hook adapter runs on Linux and Windows. An optional Windows companion displays the Paper Automata popup and unlock chime.
 
 The terminal adapter reuses the original 50-achievement catalog, with Codex names for `AGENTS.md`, settings, plugins, and custom prompts. It handles session starts and resumes, file patches, subagent launches, and observable local tool calls. Shell-based awards require structured exit status, which the tested Codex CLI does not provide to hooks.
 
-Unlocks appear through Codex's native hook messages. The trophy listing uses cobalt blue (`#4F6BFF`) when the terminal supports color. The approved Paper Automata badges and popup demo are saved for the Windows presentation adapter.
+Unlocks appear through Codex's native hook messages. The trophy listing uses cobalt blue (`#4F6BFF`) when the terminal supports color. The companion uses the same cobalt for its border, points, and unlock heading. Badge tiers keep their metallic colors.
 
 <img src="art/paper-automata/badges/aura/code.png" width="180" alt="Paper Automata First Draft badge with a bronze aura"> <img src="art/paper-automata/badges/ring/code.png" width="180" alt="The same badge in a bronze medal ring">
 
@@ -28,6 +28,51 @@ Read the isolated test progress:
 
 Re-running `prepare` preserves the sample file and progress. It refuses to overwrite a hook file you have modified.
 
+## Try it on Windows
+
+For **Windows Codex connected to remotehost**, keep the Linux launcher on remotehost and follow the [desktop test checklist](docs/GUI-TEST.md). The Windows companion can read that same trophy case over the existing SSH alias.
+
+For a **Windows-local Codex runtime**, use a local copy of this source and Node 22.13+ on PATH. From PowerShell:
+
+```powershell
+.\bin\ada.cmd prepare
+codex --cd .\art\cli-smoke
+```
+
+Review the three hooks and start a fresh chat in the test directory. Use the file-edit prompt above, then run:
+
+```powershell
+.\bin\ada.cmd trophies .\art\cli-smoke\progress.sqlite
+```
+
+Use `commandWindows` for the `cmd.exe` override. No Bash or WSL is needed. Local plugin installation uses the same marketplace commands below with an absolute Windows checkout path.
+
+### Windows badge popup and chime
+
+Run the companion in a Windows PowerShell window from the local source copy:
+
+```powershell
+powershell.exe -NoProfile -STA -File .\bin\ada-popup.ps1
+powershell.exe -NoProfile -STA -File .\bin\ada-popup.ps1 -remotehost
+```
+
+Use the first command when hooks run on Windows and the second when they run on remotehost. Add `-Database` with the matching local or remotehost database path to watch a smoke test. Start the companion before earning an achievement. It reads committed unlocks, displays each new badge once while running, and leaves earlier unlocks in the trophy case. Press Ctrl+C to stop it. It uses the existing `remotehost` SSH connection in remotehost mode.
+
+Use `-BadgeStyle ring` for ring art, `-BadgeDir <folder>` for custom `aura/<id>.png` or `ring/<id>.png` files, and `-Mute` to turn the original chime off. Missing or unreadable custom art falls back to the approved badge, then to a star. Add `-Preview` to show one sample card without earning anything.
+
+Codex displays native `systemMessage` notices with its own styling. The companion owns the cobalt popup and chime. Personal ChatGPT accent access remains unverified.
+
+### Demo
+
+[UnlockDemo](promo/UnlockDemo.jsx) illustrates the Windows popup and chime in 16 seconds. To export from an approved Windows GPU environment with this source, run these commands from `promo`:
+
+```powershell
+npm ci
+npm run render -- --concurrency=2
+```
+
+The export is `promo/out/ada-achievements-unlock.mp4`. The player bundle can also be built with `npm run player` on Bash.
+
 ## Local plugin installation
 
 After the isolated test, install from this checkout to track ordinary terminal sessions:
@@ -50,14 +95,14 @@ The package uses `.codex-plugin/plugin.json` for compatibility with CLI 0.169.0.
 
 Normal progress lives at `~/.local/share/ada-achievements-codex/progress.sqlite`, shared by the hooks and trophy command. The smoke test passes a separate database path. SQLite transactions preserve concurrent updates, and tool-call IDs prevent duplicate awards.
 
-The database stores counters, unlock times, session/tool identifiers, file extensions, SSH hostnames, and hashes of failed commands for retry detection. Command text, patches, tool output, and transcripts are not saved. The adapter makes no network calls. Errors leave existing progress intact and return an informational message without blocking the user's tool.
+The database stores counters, unlock times, session/tool identifiers, file extensions, SSH hostnames, and hashes of failed commands for retry detection. Command text, patches, tool output, and transcripts are not saved. The hook and trophy commands make no network calls. The opt-in remotehost companion reads trophy data over SSH. Errors leave existing progress intact and return an informational message without blocking the user's tool.
 
 ## Current limits
 
 - The 50 catalog entries are retained, but some milestones lack a reliable Codex event: hosted web search, artifact publishing, memory, skill use, shell-based file reads, and background work. Full Stack and Completionist consequently remain out of reach through the currently supported events alone.
 - Codex CLI 0.169.0 sends shell hooks plain command output without an exit code. Shell Collector, Green Light, Comeback Kid, and other shell-based milestones therefore remain locked in this client. The alternate shell mode has the same limitation. See [the live shell check](docs/CLI-TEST.md#live-shell-result--december-3-2026).
 - Shell awards require structured completion status; printed status lines or passing-test text are not proof of success. Patch awards require a recognized successful completion.
-- The terminal version displays text. Badge images, popup layout, chime, and matching ChatGPT's personal accent setting remain Windows work. `--json` includes approved badge paths for that adapter.
+- The companion only displays unlocks earned after it starts. The trophy case holds all saved progress.
 - The files in `hooks/` are the inherited Claude implementation and shared catalog. Codex loads `cli/hooks.json` instead. The inherited screenshots depict Claude and are not evidence of Codex UI behavior. The demo source is in `promo/`.
 
 ## Checks
@@ -67,7 +112,7 @@ The database stores counters, unlock times, session/tool identifiers, file exten
 claude plugin test /home/me/ada-achievements-codex
 ```
 
-The CLI tests cover persistence, concurrency, duplicate delivery, failures, corruption preservation, event mapping, packaging, and test preparation. The second command exercises the inherited Claude tests using their own runner. Live notices, patch awards, persistence, and duplicate suppression passed in a remotehost terminal on CLI 0.169.0; the Windows display remains unchecked. See [the recorded result](docs/CLI-TEST.md#live-terminal-result--december-3-2026).
+The CLI tests cover persistence, concurrency, duplicate delivery, failures, corruption preservation, event mapping, packaging, and test preparation. The second command exercises the inherited Claude tests using their own runner. Live notices, real patch awards, persistence, and duplicate suppression passed in a remotehost terminal on CLI 0.169.0. See the [remotehost result](docs/CLI-TEST.md#live-terminal-result--december-3-2026) and the [Windows runtime and desktop checks](docs/GUI-TEST.md).
 
 Based on [Ada's Achievements for Claude](https://github.com/fatgeek/ada-achievements-claude), under the included MIT license. Badge tooling and the existing rings/auras are retained; custom badge generation still uses `tools/make_badges.py`. The Codex art is in `art/paper-automata/badges/` and the README demo source is in `promo/`.
 

@@ -2,11 +2,13 @@ import {readFileSync, mkdirSync, writeFileSync, existsSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join, resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {CATALOG, POINTS, emptyProgress} from '../hooks/catalog.ts';
+import {CATALOG, POINTS, TIER_COLOR, emptyProgress} from '../hooks/catalog.ts';
 import {openStore, readState, handleEvent} from './store.mjs';
 import {validateEvent} from './events.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const windows = process.platform === 'win32';
+const launcher = join(root, windows ? 'bin/ada.cmd' : 'bin/ada');
 const [command = 'help', ...args] = process.argv.slice(2);
 const database = resolve(args.find(arg => arg !== '--json') ?? join(homedir(), '.local/share/ada-achievements-codex/progress.sqlite'));
 const rows = CATALOG.map(row => ({...row, ...({
@@ -38,14 +40,14 @@ try {
   } else if (command === 'trophies') {
     let p = emptyProgress();
     if (existsSync(database)) {
-      const db = openStore(database);
+      const db = openStore(database, {readOnly: true});
       try { p = readState(db, 'progress', p); } finally { db.close(); }
     }
     const unlocked = rows.filter(row => p.unlocked[row.id]);
     const points = unlocked.reduce((sum, row) => sum + POINTS[row.tier], 0);
     if (args.includes('--json')) {
       console.log(JSON.stringify({database, unlocked: unlocked.length, total: rows.length, points, progress: p,
-        achievements: rows.map(({test, ...row}) => ({...row, unlockedAt: p.unlocked[row.id] ?? null,
+        achievements: rows.map(({test, ...row}) => ({...row, unlockedAt: p.unlocked[row.id] ?? null, points: POINTS[row.tier], tierColor: TIER_COLOR[row.tier],
           badges: Object.fromEntries(['aura', 'ring'].map(style => [style, join(root, 'art/paper-automata/badges', style, `${row.id}.png`)]))}))}, null, 2));
     } else {
       const blue = process.stdout.isTTY && !process.env.NO_COLOR;
@@ -60,18 +62,24 @@ try {
     }
   } else if (command === 'prepare') {
     const workspace = join(root, 'art/cli-smoke');
+    if (windows && launcher.includes('%')) throw new Error('The smoke checkout path cannot contain % on Windows');
     mkdirSync(join(workspace, '.codex'), {recursive: true, mode: 0o700});
-    const hook = `${quote(join(root, 'bin/ada'))} hook ${quote(join(workspace, 'progress.sqlite'))}`;
-    const hooks = Object.fromEntries(['SessionStart', 'PostToolUse', 'SubagentStart'].map(event => [event, [{hooks: [{type: 'command', command: hook, timeout: 10}]}]]));
+    const testDatabase = join(workspace, 'progress.sqlite');
+    const linuxCommand = `${quote(join(root, 'bin/ada'))} hook ${quote(testDatabase)}`;
+    const handler = {type: 'command', command: linuxCommand, timeout: 10};
+    if (windows) handler.commandWindows = `"${launcher}" hook "${testDatabase}"`;
+    const hooks = Object.fromEntries(['SessionStart', 'PostToolUse', 'SubagentStart'].map(event => [event, [{hooks: [handler]}]]));
     const hookFile = join(workspace, '.codex/hooks.json');
     const hookText = JSON.stringify({hooks}, null, 2) + '\n';
     if (existsSync(hookFile) && readFileSync(hookFile, 'utf8') !== hookText) throw new Error('Test hooks have changed; left the existing file untouched');
     if (!existsSync(hookFile)) writeFileSync(hookFile, hookText);
     if (!existsSync(join(workspace, 'sample.txt'))) writeFileSync(join(workspace, 'sample.txt'), 'before\n');
-    console.log(`Local test workspace ready: ${workspace}\n\nLaunch:\n  codex --cd ${quote(workspace)}\n\nReview and trust the three Ada hooks with /hooks, then start a fresh session in this folder.\nAsk: Use apply_patch to change sample.txt from before to after.\n\nRead test progress:\n  ${quote(join(root, 'bin/ada'))} trophies ${quote(join(workspace, 'progress.sqlite'))}\n\nRe-running prepare preserves the test file and all earned progress.`);
+    const shellQuote = windows ? value => "'" + value.replaceAll("'", "''") + "'" : quote;
+    const invocation = windows ? '& ' + shellQuote(launcher) : quote(launcher);
+    console.log(`Local test workspace ready: ${workspace}\n\nLaunch:\n  codex --cd ${shellQuote(workspace)}\n\nReview and trust the three Ada hooks with /hooks, then start a fresh session in this folder.\nAsk: Use apply_patch to change sample.txt from before to after.\n\nRead test progress:\n  ${invocation} trophies ${shellQuote(testDatabase)}\n\nRe-running prepare preserves the test file and all earned progress.`);
   } else if (command === 'help') {
-    console.log('Ada Codex CLI\n\n  bin/ada prepare                    Prepare an isolated local Codex test\n  bin/ada trophies [database] [--json] Show saved progress\n  bin/ada hook [database]              Process one Codex hook event on stdin\n\nRequires Node 22.13+. The remotehost launcher uses the shared video-toolkit Node.');
-  } else throw new Error('Unknown command; run bin/ada help');
+    console.log('Ada Codex CLI\n\n  ada prepare                    Prepare an isolated local Codex test\n  ada trophies [database] [--json] Show saved progress\n  ada hook [database]              Process one Codex hook event on stdin\n\nRequires Node 22.13+. The remotehost launcher uses the shared video-toolkit Node.');
+  } else throw new Error('Unknown command; run ada help');
 } catch (error) {
   if (command === 'hook') console.log(JSON.stringify({systemMessage: `Ada achievements could not save this event: ${error.message}`}));
   else { console.error(error.message); process.exitCode = 1; }

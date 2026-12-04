@@ -4,11 +4,12 @@ import {dirname} from 'node:path';
 import {apply, earned, emptyProgress, emptySession, localDay} from '../hooks/catalog.ts';
 import {toolHits, validateEvent, resultStatus} from './events.mjs';
 
-export function openStore(path) {
-  mkdirSync(dirname(path), {recursive: true, mode: 0o700});
-  const db = new DatabaseSync(path);
-  db.exec(`PRAGMA busy_timeout=5000;
-    CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+export function openStore(path, {readOnly = false} = {}) {
+  if (!readOnly) mkdirSync(dirname(path), {recursive: true, mode: 0o700});
+  const db = new DatabaseSync(path, {readOnly});
+  db.exec('PRAGMA busy_timeout=5000');
+  if (readOnly) return db;
+  db.exec(`CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS seen (session TEXT NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session,event));`);
   return db;
 }

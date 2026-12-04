@@ -206,7 +206,9 @@ test('Codex compatibility packaging selects CLI hooks and existing badge assets'
   const hooks = JSON.parse(readFileSync(new URL(codex.hooks, root), 'utf8'));
   assert.deepEqual(Object.keys(hooks.hooks).sort(), ['PostToolUse', 'SessionStart', 'SubagentStart']);
   for (const groups of Object.values(hooks.hooks)) {
-    assert.equal(groups[0].hooks[0].command, '"${PLUGIN_ROOT}/bin/ada" hook');
+    const hook = groups[0].hooks[0];
+    assert.equal(hook.commandWindows, '"%PLUGIN_ROOT%\\bin\\ada.cmd" hook');
+    assert.equal(hook.command, '"${PLUGIN_ROOT}/bin/ada" hook');
   }
   assert(existsSync(new URL(codex.interface.logo, root)));
 });
@@ -226,8 +228,17 @@ test('prepare preserves edits and progress and refuses to replace a modified hoo
   for (const file of ['main.mjs', 'store.mjs', 'events.mjs']) copyFileSync(new URL(file, import.meta.url), join(root, 'cli', file));
   copyFileSync(new URL('../hooks/catalog.ts', import.meta.url), join(root, 'hooks/catalog.ts'));
   const prepare = () => spawnSync(process.execPath, [...flags, join(root, 'cli/main.mjs'), 'prepare'], {encoding: 'utf8'});
-  assert.equal(prepare().status, 0);
+  const result = prepare();
+  assert.equal(result.status, 0, result.stderr);
   const workspace = join(root, 'art/cli-smoke');
+  if (process.platform === 'win32') {
+    const {hooks} = JSON.parse(readFileSync(join(workspace, '.codex/hooks.json'), 'utf8'));
+    for (const groups of Object.values(hooks)) {
+      const launcher = join(root, 'bin/ada.cmd');
+      const database = join(workspace, 'progress.sqlite');
+      assert.equal(groups[0].hooks[0].commandWindows, '"' + launcher + '" hook "' + database + '"');
+    }
+  }
   writeFileSync(join(workspace, 'sample.txt'), 'my edit\n');
   writeFileSync(join(workspace, 'progress.sqlite'), 'preserve me');
   assert.equal(prepare().status, 0);

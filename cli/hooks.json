@@ -1,7 +1,7 @@
 {
   "hooks": {
-    "SessionStart": [{"hooks": [{"type": "command", "command": "\"${PLUGIN_ROOT}/bin/ada\" hook", "timeout": 10}]}],
-    "PostToolUse": [{"hooks": [{"type": "command", "command": "\"${PLUGIN_ROOT}/bin/ada\" hook", "timeout": 10}]}],
-    "SubagentStart": [{"hooks": [{"type": "command", "command": "\"${PLUGIN_ROOT}/bin/ada\" hook", "timeout": 10}]}]
+    "SessionStart": [{"hooks": [{"type": "command", "command": "\"${PLUGIN_ROOT}/bin/ada\" hook", "commandWindows": "\"%PLUGIN_ROOT%\\bin\\ada.cmd\" hook", "timeout": 10}]}],
+    "PostToolUse": [{"hooks": [{"type": "command", "command": "\"${PLUGIN_ROOT}/bin/ada\" hook", "commandWindows": "\"%PLUGIN_ROOT%\\bin\\ada.cmd\" hook", "timeout": 10}]}],
+    "SubagentStart": [{"hooks": [{"type": "command", "command": "\"${PLUGIN_ROOT}/bin/ada\" hook", "commandWindows": "\"%PLUGIN_ROOT%\\bin\\ada.cmd\" hook", "timeout": 10}]}]
   }
 }
