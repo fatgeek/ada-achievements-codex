@@ -2,7 +2,7 @@
 
 A local prototype for Codex CLI on Linux. Earn achievements while you work and inspect your saved trophy case. Development stays local until release.
 
-The terminal adapter reuses the original 50-achievement catalog, with Codex names for `AGENTS.md`, settings, plugins, and custom prompts. It handles session starts and resumes, successful shell commands, file patches, subagent launches, and observable local tool calls.
+The terminal adapter reuses the original 50-achievement catalog, with Codex names for `AGENTS.md`, settings, plugins, and custom prompts. It handles session starts and resumes, file patches, subagent launches, and observable local tool calls. Shell-based awards require structured exit status, which the tested Codex CLI does not provide to hooks.
 
 Unlocks appear through Codex's native hook messages. The trophy listing uses cobalt blue (`#4F6BFF`) when the terminal supports color. The approved Paper Automata badges and popup demo are saved for the Windows presentation adapter.
 
@@ -55,7 +55,8 @@ The database stores counters, unlock times, session/tool identifiers, file exten
 ## Current limits
 
 - The 50 catalog entries are retained, but some milestones lack a reliable Codex event: hosted web search, artifact publishing, memory, skill use, shell-based file reads, and background work. Full Stack and Completionist consequently remain out of reach through the currently supported events alone.
-- Shell and patch awards require a recognized successful completion. Unfamiliar output formats earn nothing until the adapter supports them.
+- Codex CLI 0.169.0 sends shell hooks plain command output without an exit code. Shell Collector, Green Light, Comeback Kid, and other shell-based milestones therefore remain locked in this client. The alternate shell mode has the same limitation. See [the live shell check](docs/CLI-TEST.md#live-shell-result--december-3-2026).
+- Shell awards require structured completion status; printed status lines or passing-test text are not proof of success. Patch awards require a recognized successful completion.
 - The terminal version displays text. Badge images, popup layout, chime, and matching ChatGPT's personal accent setting remain Windows work. `--json` includes approved badge paths for that adapter.
 - The files in `hooks/` are the inherited Claude implementation and shared catalog. Codex loads `cli/hooks.json` instead. The inherited screenshots depict Claude and are not evidence of Codex UI behavior. The demo source is in `promo/`.
 

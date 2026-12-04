@@ -3,7 +3,7 @@ import {classify, judge} from '../hooks/catalog.ts';
 
 export const commandHash = command => createHash('sha256').update(command).digest('hex');
 
-// shortcut: unknown shell results earn nothing; extend this parser when a new Codex envelope is observed.
+// shortcut: native Bash hooks omit exit status; award only when the host supplies structured status.
 export function resultStatus(response, tool) {
   if (response && typeof response === 'object') {
     if (response.deny !== undefined || response.isError === true || response.error) return false;
@@ -14,8 +14,6 @@ export function resultStatus(response, tool) {
   }
   const output = typeof response === 'string' ? response : response?.output;
   if (typeof output === 'string') {
-    const code = /Process exited with code (-?\d+)/i.exec(output);
-    if (code) return Number(code[1]) === 0;
     if (tool === 'apply_patch' && /^Success\. Updated the following files:/m.test(output)) return true;
   }
   if (['Bash', 'exec_command', 'shell_command', 'shell', 'apply_patch'].includes(tool)) return null;

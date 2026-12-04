@@ -66,6 +66,16 @@ Passed on Codex CLI 0.169.0 in a separate remotehost terminal. Windows computer 
 
 The remotehost CLI notice and patch-output paths are verified. The appearance in the owner's Windows window, badge rendering, sound, and shell-completion variants remain outside this live check.
 
+## Live shell result — December 3, 2026
+
+Tested an isolated `npm test` failure, a readiness-file edit, and an identical successful retry on CLI 0.169.0. The commands exited 1 and 0, but their `PostToolUse` events supplied only output text, without exit status. A fixed-output command exiting 7 confirmed that the hook receives the same plain output that a successful command could print. The alternate shell mode also omitted exit status.
+
+The tracker skips these shell events. It does not treat printed exit-code headers, passing TAP output, or an empty output as proof of success. Structured host results with an explicit exit code remain supported. The upstream [Codex execution implementation](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/context.rs) likewise returns output text separately from the model-facing status metadata.
+
+Shell Collector, Green Light, Comeback Kid, and other shell-based awards cannot be verified through the current native hook payload. Session and file-edit tracking remain operational. A new regression test covers this boundary; no shell command rewriting or transcript-based award inference was introduced.
+
+Temporary diagnostics recorded field shapes and a fixed nonsecret probe only. The extra diagnostic hook was removed, the original hook configuration restored byte-for-byte, and the test terminals closed. The compatibility check used a separate process without restarting the shared daemon or changing account-wide feature settings.
+
 ## Windows adapter boundary
 
 Reuse `hooks/catalog.ts` for rules, the transactional `cli/store.mjs` for progress, and `cli/events.mjs` for supported event mapping. `bin/ada trophies --json` supplies IDs, tiers, unlock timestamps, and aura/ring badge paths. The approved cobalt color is `#4F6BFF`; badge tier metals stay unchanged. `promo/UnlockDemo.jsx` and `art/paper-automata/approved-design.json` preserve the approved popup reference.

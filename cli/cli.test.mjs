@@ -88,10 +88,24 @@ test('a denied command does not arm Comeback Kid', () => {
 test('supported output envelopes discriminate success and errors', () => {
   assert.equal(resultStatus({metadata: {exit_code: 0}}, 'apply_patch'), true);
   assert.equal(resultStatus({exitCode: 3}, 'Bash'), false);
-  assert.equal(resultStatus('Process exited with code 0\nOutput: ok', 'Bash'), true);
-  assert.equal(resultStatus('Process exited with code 2', 'Bash'), false);
+  assert.equal(resultStatus('Process exited with code 0\nOutput: ok', 'Bash'), null);
+  assert.equal(resultStatus('Process exited with code 2', 'Bash'), null);
   assert.equal(resultStatus({isError: true, content: []}, 'mcp__test__tool'), false);
   assert.equal(resultStatus({content: [{type: 'text', text: 'ok'}]}, 'mcp__test__tool'), true);
+});
+
+test('native Bash stdout cannot supply exit status or award shell achievements', () => {
+  const db = openStore(temp());
+  const input = {command: 'npm test'};
+  // A command that exits 7 can print the same text as a successful command.
+  for (const [i, output] of ['', 'shell-probe', '# pass 1\n# fail 0', 'Exit code: 0', 'Process exited with code 0'].entries()) {
+    assert.equal(resultStatus(output, 'Bash'), null);
+    assert.deepEqual(handleEvent(db, tool('Bash', input, output, `raw-${i}`), day), []);
+  }
+  assert.equal(progress(db).counts?.bash, undefined);
+  assert.deepEqual(readState(db, 'session:one', {}).failed, []);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM seen').get().n, 0);
+  db.close();
 });
 
 test('a multi-file patch counts files and extensions but only one tool; Codex paths map to existing IDs', () => {
