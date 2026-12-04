@@ -1,6 +1,8 @@
 # Windows desktop test with remotehost
 
-Use the Windows Codex desktop app with its existing remotehost connection. The test workspace is `/home/me/ada-achievements-codex/art/gui-smoke`. Its progress database is separate from the terminal test and starts empty.
+Use the Windows Codex desktop app with its existing remotehost connection. The test workspace is `/home/me/ada-achievements-codex/art/gui-smoke`. Its progress database is separate from the terminal test.
+
+The live desktop-backed edit and persistence test is complete. The sample now contains `done`; preserve its earned progress. The sequence below documents the first-run procedure, rather than a request to reset or repeat the existing test.
 
 1. In the desktop sidebar, select **+** beside **Projects**, choose **Remote**, and pick the existing **remotehost** connection. Select the smoke-test folder above. Accept workspace trust if requested.
 2. Choose **Review hooks** in the composer or **Settings → Hooks**. Review and trust its three project hooks: `SessionStart`, `PostToolUse`, and `SubagentStart`. Each invokes `/home/me/ada-achievements-codex/bin/ada hook` with `/home/me/ada-achievements-codex/art/gui-smoke/progress.sqlite`.
@@ -30,3 +32,13 @@ On Windows with Node 24.22.0 and Codex CLI 0.169.0, all 19 adapter tests passed.
 The WPF popup rendered in aura and ring styles, including the built-in fallback for a missing custom badge. The ring preview read its trophy data through the existing remotehost connection. The chime playback call completed and the mute preview passed. Audible playback was not independently checked.
 
 These runtime checks use isolated fixture events. The desktop test above checks live notices and a real edit on the remotehost backend.
+
+## Live desktop result
+
+The Windows desktop package was OpenAI.Codex 26.1123.12889.0. The two desktop-created chats identified their executing backend as Codex Desktop 0.171.0 on remotehost; the standalone remotehost CLI separately reports 0.169.0.
+
+After the owner reviewed and trusted all three project hooks through the terminal hook menu, the first desktop chat used `apply_patch` to change `before` to `after`. The database recorded Hello, World, First Draft, and the session-resume award, for 30 points total. The second desktop chat changed `after` to `done`. Reopening the database showed two edits and the same three awards with unchanged original unlock timestamps; no duplicate award was recorded.
+
+The sample and database have been independently read back on remotehost. No reset or repeat edit is needed. Native visual notice placement was not confirmed by the recorded checks. The two saved desktop chats can be inspected for message appearance and repetition without rerunning the fixture.
+
+The optional WPF companion's aura/ring previews and mute path passed, but audible playback was not independently confirmed. The final README MP4 export remains unrendered pending an approved Windows Remotion route.
