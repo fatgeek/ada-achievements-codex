@@ -8,7 +8,7 @@ A local Codex hook adapter for people who enjoy a little play in their developme
 
 The shared catalog has 50 achievements across Bronze, Silver, Gold and Legendary tiers. Supported Codex events include session lifecycle, successful file patches, subagent starts and observable local tool calls. Current native shell payloads omit exit status, so shell awards remain unavailable. Some hosted events are also missing; Full Stack and Completionist cannot currently be earned through supported events alone.
 
-Progress lives in local SQLite, with transactions and duplicate suppression. Hooks store counts and identifiers rather than command text, patches or transcripts, and make no network requests. The opt-in remotehost companion uses the owner's existing SSH connection to read trophy data.
+Progress lives in local SQLite, with transactions and duplicate suppression. Hooks store counts and identifiers rather than command text, patches or transcripts, and make no network requests. The opt-in remote companion uses an explicitly selected SSH host and launcher path to read trophy data.
 
 ## Visual commitments
 

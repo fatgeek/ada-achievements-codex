@@ -1,7 +1,10 @@
 #!/bin/sh
 set -eu
 ada_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-if test -x /usr/local/bin/node; then
-  exec /usr/local/bin/node --experimental-strip-types --disable-warning=ExperimentalWarning "$ada_root/cli/main.mjs" "$@"
+ada_node=${ADA_NODE:-node}
+if ! command -v "$ada_node" >/dev/null 2>&1; then
+  echo 'Ada requires Node.js 22.13 or later. Set ADA_NODE to a compatible executable or update Node on PATH.' >&2
+  exit 1
 fi
-exec node --experimental-strip-types --disable-warning=ExperimentalWarning "$ada_root/cli/main.mjs" "$@"
+"$ada_node" "$ada_root/cli/check-node.cjs"
+exec "$ada_node" --experimental-strip-types --disable-warning=ExperimentalWarning "$ada_root/cli/main.mjs" "$@"

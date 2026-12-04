@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {mkdtempSync, readFileSync, existsSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, existsSync, writeFileSync, mkdirSync, copyFileSync, symlinkSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawn, spawnSync} from 'node:child_process';
@@ -36,6 +37,30 @@ test('session, edit and trophy survive reopening; duplicate callbacks announce n
   db.close();
   assert.match(run('trophies', path), /2\/50/);
   assert.match(run('trophies', path), /First Draft/);
+});
+
+test('Node preflight accepts the supported version boundary before loading the adapter', () => {
+  const code = readFileSync(new URL('./check-node.cjs', import.meta.url), 'utf8');
+  for (const [version, supported] of [['20.19.0', false], ['22.12.0', false], ['22.13.0', true], ['24.0.0', true]]) {
+    const messages = [], process = {versions: {node: version}, exitCode: 0};
+    runInNewContext(code, {process, console: {error: text => messages.push(text)}});
+    assert.equal(process.exitCode, supported ? 0 : 1);
+    assert.equal(messages.length, supported ? 0 : 1);
+    if (!supported) assert.match(messages[0], /requires Node.js 22.13/);
+  }
+});
+
+test('Linux launcher uses an explicit Node path with spaces and reports a missing runtime', {skip: process.platform === 'win32'}, () => {
+  const directory = mkdtempSync(join(tmpdir(), 'ada node '));
+  const node = join(directory, 'chosen node');
+  symlinkSync(process.execPath, node);
+  const launcher = fileURLToPath(new URL('../bin/ada', import.meta.url));
+  const result = spawnSync(launcher, ['help'], {env: {...process.env, ADA_NODE: node}, encoding: 'utf8'});
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Ada Codex CLI/);
+  const missing = spawnSync(launcher, ['help'], {env: {...process.env, ADA_NODE: join(directory, 'missing')}, encoding: 'utf8'});
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /requires Node.js 22.13/);
 });
 
 test('native JSON messages appear once; malformed events do not create a database', () => {
@@ -134,6 +159,38 @@ test('resume and compaction preserve the session and do not inflate the session 
   assert.deepEqual(handleEvent(db, start('one', 'compact'), day), []);
   assert.equal(progress(db).counts.session, 1);
   assert.equal(readState(db, 'session:one', {}).tools, 1);
+  db.close();
+});
+
+test('idle session metadata expires after 90 days while resumed ledgers and awards survive', () => {
+  const db = openStore(temp());
+  const at = days => new Date(day.getTime() + days * 86400000);
+  handleEvent(db, patch('old-edit', 'stale'), at(0));
+  handleEvent(db, patch('kept-edit', 'resumed'), at(0));
+  const original = progress(db).unlocked.code;
+  handleEvent(db, start('resumed', 'resume'), at(89));
+  handleEvent(db, start('other'), at(91));
+  assert.equal(readState(db, 'session:stale', null), null);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM seen WHERE session=?').get('stale').n, 0);
+  assert(readState(db, 'session:resumed', null));
+  assert.deepEqual(handleEvent(db, patch('kept-edit', 'resumed'), at(92)), []);
+  assert.equal(progress(db).counts.edit, 2);
+  assert.equal(progress(db).unlocked.code, original);
+  db.close();
+});
+
+test('existing databases gain activity tracking without losing saved counts or deduplication', () => {
+  const path = temp();
+  let db = openStore(path);
+  handleEvent(db, patch('legacy-edit', 'legacy'), day);
+  const original = progress(db).unlocked.code;
+  db.exec('DROP TABLE sessions');
+  db.close();
+  db = openStore(path);
+  assert(db.prepare('SELECT last_seen FROM sessions WHERE session=?').get('legacy').last_seen >= Date.now() - 10000);
+  assert.deepEqual(handleEvent(db, patch('legacy-edit', 'legacy')), []);
+  assert.equal(progress(db).counts.edit, 1);
+  assert.equal(progress(db).unlocked.code, original);
   db.close();
 });
 

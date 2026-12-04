@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [switch]$remotehost,
+    [string]$SshHost,
+    [string]$RemotePath,
     [string]$Database,
     [ValidateSet('aura', 'ring')][string]$BadgeStyle = 'aura',
     [string]$BadgeDir,
@@ -12,18 +13,18 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new()
 $root = Split-Path -Parent $PSScriptRoot
 $launcher = Join-Path $root 'bin\ada.cmd'
-$remoteLauncher = '/home/me/ada-achievements-codex/bin/ada'
+if ([bool]$SshHost -ne [bool]$RemotePath) { throw 'Use -SshHost and -RemotePath together, or omit both for local progress.' }
 Add-Type -AssemblyName PresentationFramework
 
 function Read-Trophies {
     $arguments = @('trophies', '--json')
     if ($Database) { $arguments += $Database }
-    if ($remotehost) {
-        $command = $remoteLauncher + ' trophies --json'
+    if ($SshHost) {
+        $command = "'" + $RemotePath.Replace("'", "'\''") + "' trophies --json"
         if ($Database) {
             $command += " '" + $Database.Replace("'", "'\''") + "'"
         }
-        $json = & ssh.exe -T -o BatchMode=yes -o ConnectTimeout=4 -o ServerAliveInterval=4 -o ServerAliveCountMax=1 remotehost $command
+        $json = & ssh.exe -T -o BatchMode=yes -o ConnectTimeout=4 -o ServerAliveInterval=4 -o ServerAliveCountMax=1 -- $SshHost $command
     } else {
         $json = & $launcher @arguments
     }
@@ -134,7 +135,7 @@ foreach ($award in $snapshot.achievements) {
 }
 Write-Host "Watching $($snapshot.database). Press Ctrl+C to stop."
 while ($true) {
-    Start-Sleep -Seconds 3
+    Start-Sleep -Seconds 10
     try { $snapshot = Read-Trophies } catch {
         Write-Warning $_.Exception.Message
         continue

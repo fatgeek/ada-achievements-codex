@@ -1,19 +1,18 @@
-# remotehost terminal test
+# Linux terminal test
 
-Use this checklist when back at the computer. Run Codex on remotehost through Windows Terminal's existing SSH alias. Use the [desktop checklist](GUI-TEST.md) for the Windows Codex client.
+Run Codex in a Linux terminal, locally or through your own SSH connection. The host needs Node22.13+ on PATH, or ADA_NODE pointing to a compatible executable. Use the [desktop checklist](GUI-TEST.md) for the Windows Codex client.
 
-The existing remotehost workspace has completed this first-run sequence. To repeat a quick edit check now, ask for `again` to become `next`; the two existing awards should not announce again. The original sequence below describes an empty test workspace.
+Check existing sample files and trophy progress before repeating a test. The sequence below describes an empty workspace; do not reset earned progress.
 
 ## 1. Start the isolated workspace
 
 ```bash
-ssh remotehost
-cd /home/me/ada-achievements-codex
+cd ada-achievements-codex
 ./bin/ada prepare
-codex --cd /home/me/ada-achievements-codex/art/cli-smoke
+codex --cd ada-achievements-codex/art/cli-smoke
 ```
 
-Accept the workspace trust prompt if shown. Open `/hooks`: there should be three Ada project hooks, for `SessionStart`, `PostToolUse`, and `SubagentStart`. Each command invokes `/home/me/ada-achievements-codex/bin/ada hook` with the smoke workspace's `progress.sqlite` path. Review and trust them through Codex's own UI.
+Accept the workspace trust prompt if shown. Open `/hooks`: there should be three Ada project hooks, for `SessionStart`, `PostToolUse`, and `SubagentStart`. Each command invokes `bin/ada hook` with the smoke workspace's `progress.sqlite` path. Review and trust them through Codex's own UI.
 
 Exit and run the same `codex --cd ...` command again so the session-start hook can run after trust. In CLI 0.169.0 the **Hello, World** notice appears when you submit the first prompt, rather than immediately on opening the terminal. A time-of-day achievement may also unlock. Codex controls the message's placement and appearance.
 
@@ -56,7 +55,7 @@ Initial preflight used no model turns. The Windows launcher and standalone popup
 
 ## Live terminal result — December 3, 2026
 
-Passed on Codex CLI 0.169.0 in a separate remotehost terminal. Windows computer control was unavailable in this chat, so the owner's Windows terminal was left untouched.
+Passed on Codex CLI 0.169.0 in a separate Linux terminal. Windows computer control was unavailable in this chat, so the owner's Windows terminal was left untouched.
 
 - Reviewed and trusted exactly the three Ada project hooks through the native hook UI.
 - First prompt displayed Hello, World; a real `apply_patch` from `before` to `after` displayed the first-edit award.
@@ -64,7 +63,7 @@ Passed on Codex CLI 0.169.0 in a separate remotehost terminal. Windows computer 
 - Trophy data reopened with two sessions, two edits, two unlocks, 20 points, and unchanged original unlock timestamps.
 - Test terminal processes were closed. No runtime fix was needed. The sample now contains `again`.
 
-The remotehost CLI notice and patch-output paths are verified. The appearance in the owner's Windows window, badge rendering, sound, and shell-completion variants remain outside this live check.
+The Linux CLI notice and patch-output paths are verified. The appearance in the owner's Windows window, badge rendering, sound, and shell-completion variants remain outside this live check.
 
 ## Live shell result — December 3, 2026
 
@@ -80,4 +79,4 @@ Temporary diagnostics recorded field shapes and a fixed nonsecret probe only. Th
 
 Reuse `hooks/catalog.ts` for rules, the transactional `cli/store.mjs` for progress, and `cli/events.mjs` for supported event mapping. `bin/ada trophies --json` supplies IDs, tiers, unlock timestamps, and aura/ring badge paths. The approved cobalt color is `#4F6BFF`; badge tier metals stay unchanged. `promo/UnlockDemo.jsx` and `art/paper-automata/approved-design.json` preserve the approved popup reference.
 
-Windows-local Codex uses the `commandWindows` hooks with `bin/ada.cmd`. The standalone `bin/ada-popup.ps1` provides badge styling and sound for Windows-local and remotehost trophy cases.
+Windows-local Codex uses the `commandWindows` hooks with `bin/ada.cmd`. The standalone `bin/ada-popup.ps1` provides badge styling and sound for Windows-local and remote Linux trophy cases.

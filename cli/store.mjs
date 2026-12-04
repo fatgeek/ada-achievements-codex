@@ -9,8 +9,14 @@ export function openStore(path, {readOnly = false} = {}) {
   const db = new DatabaseSync(path, {readOnly});
   db.exec('PRAGMA busy_timeout=5000');
   if (readOnly) return db;
+  const needsActivityMigration = !db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='sessions'").get();
   db.exec(`CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS seen (session TEXT NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session,event));`);
+    CREATE TABLE IF NOT EXISTS seen (session TEXT NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session,event));
+    CREATE TABLE IF NOT EXISTS sessions (session TEXT PRIMARY KEY, last_seen INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS sessions_last_seen ON sessions(last_seen);`);
+  if (needsActivityMigration) {
+    db.prepare("INSERT OR IGNORE INTO sessions SELECT substr(key,9),? FROM state WHERE key LIKE 'session:%'").run(Date.now());
+  }
   return db;
 }
 
@@ -27,6 +33,13 @@ export function handleEvent(db, event, now = new Date()) {
   if (!validateEvent(event)) return [];
   db.exec('BEGIN IMMEDIATE');
   try {
+    // Touch before pruning so a resumed session keeps its existing callback ledger.
+    db.prepare('INSERT INTO sessions VALUES (?,?) ON CONFLICT(session) DO UPDATE SET last_seen=excluded.last_seen').run(event.session_id, now.getTime());
+    // shortcut: deduplication expires after 90 idle days; extend if the host replays older callbacks.
+    const cutoff = now.getTime() - 90 * 24 * 60 * 60 * 1000;
+    db.prepare('DELETE FROM seen WHERE session IN (SELECT session FROM sessions WHERE last_seen < ?)').run(cutoff);
+    db.prepare("DELETE FROM state WHERE key IN (SELECT 'session:' || session FROM sessions WHERE last_seen < ?)").run(cutoff);
+    db.prepare('DELETE FROM sessions WHERE last_seen < ?').run(cutoff);
     const key = `session:${event.session_id}`;
     const kept = readState(db, key, null);
     let s = kept ?? emptySession();

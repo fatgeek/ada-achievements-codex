@@ -124,7 +124,7 @@
         <div class="span-5 stack-4">
           <h2 id="settings-h">Aura or ring on every achievement, and a coin chime</h2>
           <p>Start the optional companion in Windows PowerShell before earning an achievement. Choose ring or aura, point it at your trophy case, and add <code>-Mute</code> for quiet unlocks.</p>
-          <p class="t-small muted">When {{host}} runs on remotehost, add <code>-remotehost</code> to read the same trophy case through your existing SSH connection.</p>
+          <p class="t-small muted">When {{host}} runs on a remote Linux host, supply <code>-SshHost</code> and <code>-RemotePath</code> to read its trophy case through your SSH configuration.</p>
         </div>
         <div class="span-7 start-6">
           <pre class="code"><code>powershell.exe -NoProfile -STA -File .\bin\ada-popup.ps1 -BadgeStyle ring

@@ -78,7 +78,7 @@ try {
     const invocation = windows ? '& ' + shellQuote(launcher) : quote(launcher);
     console.log(`Local test workspace ready: ${workspace}\n\nLaunch:\n  codex --cd ${shellQuote(workspace)}\n\nReview and trust the three Ada hooks with /hooks, then start a fresh session in this folder.\nAsk: Use apply_patch to change sample.txt from before to after.\n\nRead test progress:\n  ${invocation} trophies ${shellQuote(testDatabase)}\n\nRe-running prepare preserves the test file and all earned progress.`);
   } else if (command === 'help') {
-    console.log('Ada Codex CLI\n\n  ada prepare                    Prepare an isolated local Codex test\n  ada trophies [database] [--json] Show saved progress\n  ada hook [database]              Process one Codex hook event on stdin\n\nRequires Node 22.13+. The remotehost launcher uses the shared video-toolkit Node.');
+    console.log('Ada Codex CLI\n\n  ada prepare                    Prepare an isolated local Codex test\n  ada trophies [database] [--json] Show saved progress\n  ada hook [database]              Process one Codex hook event on stdin\n\nRequires Node 22.13+ on PATH, or set ADA_NODE to the Node executable.');
   } else throw new Error('Unknown command; run ada help');
 } catch (error) {
   if (command === 'hook') console.log(JSON.stringify({systemMessage: `Ada achievements could not save this event: ${error.message}`}));

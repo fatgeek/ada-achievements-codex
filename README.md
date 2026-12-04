@@ -8,17 +8,17 @@ Unlocks appear through Codex's native hook messages. The trophy listing uses cob
 
 <img src="art/paper-automata/badges/aura/code.png" width="180" alt="Paper Automata First Draft badge with a bronze aura"> <img src="art/paper-automata/badges/ring/code.png" width="180" alt="The same badge in a bronze medal ring">
 
-## Try it on remotehost
+## Try it in a Linux terminal
 
-Requires Codex CLI with lifecycle hooks and Node 22.13+. The launcher uses remotehost's existing `/usr/local/bin/node`; other Linux installations use `node` on `PATH`. No new runtime packages are required.
+Requires Codex CLI with lifecycle hooks and Node 22.13+. The launcher uses `node` on `PATH`, or the executable selected by `ADA_NODE`. No new runtime packages are required.
 
 ```bash
-cd /home/me/ada-achievements-codex
+cd ada-achievements-codex
 ./bin/ada prepare
-codex --cd /home/me/ada-achievements-codex/art/cli-smoke
+codex --cd ada-achievements-codex/art/cli-smoke
 ```
 
-Review the three Ada commands in `/hooks`, trust them, and start a fresh session in that folder. In an empty test workspace, ask Codex to use `apply_patch` to change `sample.txt` from `before` to `after`; this should unlock **First Draft**. The existing remotehost workspace has already passed this test and now contains `again`. See [the test checklist and results](docs/CLI-TEST.md) before repeating it.
+Review the three Ada commands in `/hooks`, trust them, and start a fresh session in that folder. In an empty test workspace, ask Codex to use `apply_patch` to change `sample.txt` from `before` to `after`; this should unlock **First Draft**. See [the test checklist and recorded results](docs/CLI-TEST.md) before repeating a test in an existing workspace.
 
 Read the isolated test progress:
 
@@ -30,7 +30,7 @@ Re-running `prepare` preserves the sample file and progress. It refuses to overw
 
 ## Try it on Windows
 
-For **Windows Codex connected to remotehost**, keep the Linux launcher on remotehost and follow the [desktop test checklist](docs/GUI-TEST.md). The Windows companion can read that same trophy case over the existing SSH alias.
+For **Windows Codex connected to a Linux host**, keep the Linux launcher on that host and follow the [desktop test checklist](docs/GUI-TEST.md). The Windows companion can read the same trophy case through your SSH configuration.
 
 For a **Windows-local Codex runtime**, use a local copy of this source and Node 22.13+ on PATH. From PowerShell:
 
@@ -53,10 +53,10 @@ Run the companion in a Windows PowerShell window from the local source copy:
 
 ```powershell
 powershell.exe -NoProfile -STA -File .\bin\ada-popup.ps1
-powershell.exe -NoProfile -STA -File .\bin\ada-popup.ps1 -remotehost
+powershell.exe -NoProfile -STA -File .\bin\ada-popup.ps1 -SshHost myserver -RemotePath '/home/me/ada-achievements-codex/bin/ada'
 ```
 
-Use the first command when hooks run on Windows and the second when they run on remotehost. Add `-Database` with the matching local or remotehost database path to watch a smoke test. Start the companion before earning an achievement. It reads committed unlocks, displays each new badge once while running, and leaves earlier unlocks in the trophy case. Press Ctrl+C to stop it. It uses the existing `remotehost` SSH connection in remotehost mode.
+Use the first command when hooks run on Windows and the second for a remote Linux host. Supply both remote parameters; neither has a default. Add `-Database` with the matching local or remote database path to watch a smoke test. Start the companion before earning an achievement. It checks committed unlocks every ten seconds, displays each new badge once while running, and leaves earlier unlocks in the trophy case. Press Ctrl+C to stop it. Remote mode uses your existing SSH configuration. The remote launcher also needs a supported Node runtime on PATH or selected by its environment.
 
 Use `-BadgeStyle ring` for ring art, `-BadgeDir <folder>` for custom `aura/<id>.png` or `ring/<id>.png` files, and `-Mute` to turn the original chime off. Missing or unreadable custom art falls back to the approved badge, then to a star. Add `-Preview` to show one sample card without earning anything.
 
@@ -80,15 +80,15 @@ The [local landing page](promo/site/ADAPTING.md) reuses the original site's layo
 After the isolated test, install from this checkout to track ordinary terminal sessions:
 
 ```bash
-codex plugin marketplace add /home/me/ada-achievements-codex
+codex plugin marketplace add .
 codex plugin add ada-achievements-codex@ada-local
 ```
 
 Restart Codex, review the three plugin hooks with `/hooks`, and restart once more to test the session-start event. The bundled `achievements` skill can read the trophy case when asked. From the shell:
 
 ```bash
-/home/me/ada-achievements-codex/bin/ada trophies
-/home/me/ada-achievements-codex/bin/ada trophies --json
+./bin/ada trophies
+./bin/ada trophies --json
 ```
 
 The package uses `.codex-plugin/plugin.json` for compatibility with CLI 0.169.0. Its hook loader skips hooks declared through the newer portable root manifest format. Local installation copies a snapshot; source edits require a reinstall/version update before retesting the installed package.
@@ -97,7 +97,9 @@ The package uses `.codex-plugin/plugin.json` for compatibility with CLI 0.169.0.
 
 Normal progress lives at `~/.local/share/ada-achievements-codex/progress.sqlite`, shared by the hooks and trophy command. The smoke test passes a separate database path. SQLite transactions preserve concurrent updates, and tool-call IDs prevent duplicate awards.
 
-The database stores counters, unlock times, session/tool identifiers, file extensions, SSH hostnames, and hashes of failed commands for retry detection. Command text, patches, tool output, and transcripts are not saved. The hook and trophy commands make no network calls. The opt-in remotehost companion reads trophy data over SSH. Errors leave existing progress intact and return an informational message without blocking the user's tool.
+Earned awards and totals are retained. Session details and callback IDs expire after 90 days without activity; resuming a session refreshes its activity before cleanup. A callback re-delivered after its session has expired can be counted again. Existing databases receive a 90-day grace period when activity tracking is added.
+
+The database stores counters, unlock times, session/tool identifiers, file extensions, SSH hostnames, and hashes of failed commands for retry detection. Command text, patches, tool output, and transcripts are not saved. The hook and trophy commands make no network calls. The opt-in remote companion reads trophy data over SSH. Errors leave existing progress intact and return an informational message without blocking the user's tool.
 
 ## Current limits
 
@@ -111,9 +113,12 @@ The database stores counters, unlock times, session/tool identifiers, file exten
 
 ```bash
 node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs cli/catalog.test.mjs
+
+# With PowerShell available; mocks the data sources and opens no popup:
+pwsh -NoProfile -File cli/popup.test.ps1
 ```
 
-The tests cover the shared achievement rules, persistence, concurrency, duplicate delivery, failures, corruption preservation, event mapping, packaging isolation, and test preparation. No Claude installation is needed. Live notices, real patch awards, persistence, and duplicate suppression passed in a remotehost terminal on CLI 0.169.0. See the [remotehost result](docs/CLI-TEST.md#live-terminal-result--december-3-2026) and the [Windows runtime and desktop checks](docs/GUI-TEST.md).
+The tests cover the shared achievement rules, persistence, concurrency, duplicate delivery, failures, corruption preservation, event mapping, packaging isolation, and test preparation. No Claude installation is needed. Live notices, real patch awards, persistence, and duplicate suppression passed in a Linux terminal on CLI 0.169.0. See the [Linux result](docs/CLI-TEST.md#live-terminal-result--december-3-2026) and the [Windows runtime and desktop checks](docs/GUI-TEST.md).
 
 Based on [Ada's Achievements for Claude](https://github.com/fatgeek/ada-achievements-claude), under the included MIT license. Badge tooling and the existing rings/auras are retained; custom badge generation still uses `tools/make_badges.py`. The Codex art is in `art/paper-automata/badges/` and the README demo source is in `promo/`.
 
