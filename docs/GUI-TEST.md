@@ -10,7 +10,7 @@ The live desktop-backed edit and persistence test is complete. The sample now co
 4. Ask: **Use apply_patch to change only sample.txt from before to after.**
 5. Check whether Hello, World and First Draft appear as native hook messages. On the tested CLI, the session notice arrives with the first submitted prompt.
 
-This checks native message delivery in the desktop app. The optional [Windows companion](../README.md#windows-badge-popup-and-chime) is a separate process and provides the custom Paper Automata popup and chime.
+This checks native message delivery in the desktop app. The optional [Windows companion](../README.md#windows-popup-and-chime) is a separate process and provides the custom Paper Automata popup and chime.
 
 From the executing host’s shell, verify saved progress:
 

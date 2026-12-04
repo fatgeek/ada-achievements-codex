@@ -9,7 +9,7 @@ Check existing sample files and trophy progress before repeating a test. The seq
 ```bash
 cd ada-achievements-codex
 ./bin/ada prepare
-codex --cd ada-achievements-codex/art/cli-smoke
+codex --cd art/cli-smoke
 ```
 
 Accept the workspace trust prompt if shown. Open `/hooks`: there should be three Ada project hooks, for `SessionStart`, `PostToolUse`, and `SubagentStart`. Each command invokes `bin/ada hook` with the smoke workspace's `progress.sqlite` path. Review and trust them through Codex's own UI.
