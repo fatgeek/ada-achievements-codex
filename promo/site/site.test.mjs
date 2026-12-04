@@ -31,6 +31,7 @@ test('built page has complete local assets and labels the companion accurately',
   assert(!html.includes('{{'));
   assert(html.includes('separate companion'));
   assert(html.includes('shell achievements stay locked'));
+  assert(html.includes('codex plugin marketplace add fatgeek/ada-achievements-codex'));
   assert(html.includes('codex plugin add ada-achievements-codex@ada-local'));
   for (const family of ['bowlbyone', 'worksans', 'jetbrainsmono']) {
     assert(readFileSync(join(out, 'fonts', family + '-OFL.txt'), 'utf8').includes('SIL OPEN FONT LICENSE Version 1.1'));

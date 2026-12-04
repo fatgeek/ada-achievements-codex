@@ -15,7 +15,7 @@ export const CONFIG = {
   host: 'Codex',
   plugin: 'ada-achievements-codex',
   repo: 'https://github.com/fatgeek/ada-achievements-codex',
-  install: ['codex plugin marketplace add .', 'codex plugin add ada-achievements-codex@ada-local'],
+  install: ['codex plugin marketplace add fatgeek/ada-achievements-codex', 'codex plugin add ada-achievements-codex@ada-local'],
   tiers: ['Bronze', 'Silver', 'Gold', 'Legendary'],
   badgeGroups: [['Bronze'], ['Silver', 'Gold', 'Legendary']],   // the badge case's tier groups
   badgeSrc: '../art/paper-automata/badges', // relative to promo/

@@ -48,7 +48,7 @@
             <div class="menu-col span-3">
               <p class="t-label">Make your own</p>
               <a href="#character">Your own character<span>One script builds both styles</span></a>
-              <a href="#install">Install locally<span>Use your source checkout</span></a>
+              <a href="#install">Install<span>Two commands from GitHub</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#badges">
               <div class="panel panel--badge"><img class="frame__img" src="badges/aura/completionist.png" alt="Ada raising a trophy, the Completionist badge"></div>
@@ -81,7 +81,6 @@
         </div>
       </div>
       <div class="hero__stage stage" id="hero-stage" data-visual role="img" aria-label="Illustrated Windows companion: Paper Automata Ada waves as First Draft unlocks with cobalt highlights"></div>
-      <p class="stage-caption">Illustrated companion popup. Native {{host}} notices use the host’s own styling.</p>
     </div></div>
   </section>
 
@@ -123,7 +122,7 @@
       <div class="grid grid--top split">
         <div class="span-5 stack-4">
           <h2 id="settings-h">Aura or ring on every achievement, and a coin chime</h2>
-          <p>Start the optional companion in Windows PowerShell before earning an achievement. Choose ring or aura, point it at your trophy case, and add <code>-Mute</code> for quiet unlocks.</p>
+          <p>Start the optional companion from a <a href="{{repo}}#windows-popup-and-chime">source checkout</a> in Windows PowerShell before earning an achievement. Choose ring or aura, point it at your trophy case, and add <code>-Mute</code> for quiet unlocks.</p>
           <p class="t-small muted">When {{host}} runs on a remote Linux host, supply <code>-SshHost</code> and <code>-RemotePath</code> to read its trophy case through your SSH configuration.</p>
         </div>
         <div class="span-7 start-6">
@@ -149,8 +148,8 @@
       <div class="grid grid--top split">
         <div class="span-5 stack-4">
           <h2 id="character-h">Your own character on every achievement badge</h2>
-          <p>Describe a character, make one picture per achievement, and the included script builds both badge styles. Here’s a little paper dragon in Ada’s place, from the original pose to its aura and ring badges. Missing pictures fall back to the approved Ada badges.</p>
-          <p class="t-small muted">You'll need Python 3 with Pillow and NumPy.</p>
+          <p>Describe a character, make one picture per achievement, and the included script builds both badge styles. Here’s a little paper dragon in Ada’s place, from the original pose to its aura and ring badges. Missing pictures fall back to Ada’s badges.</p>
+          <p class="t-small muted">You'll need a <a href="{{repo}}#your-own-character">source checkout</a>, Python 3, Pillow and NumPy.</p>
         </div>
         <ol class="steps span-7 start-6">
           <li>Print one prompt per achievement<code class="cmdline">python3 tools/make_badges.py prompts "a small green paper dragon in a cobalt hoodie"</code></li>
@@ -174,8 +173,8 @@
     <div class="wrap">
       <div class="grid grid--top split">
         <div class="span-5 stack-4">
-          <h2 id="install-h">Install from your local checkout</h2>
-          <p>With Node 22.13+ and a {{host}} client that supports hooks, open a terminal in this source folder and run both commands. This version is in local development; a public download is not available yet.</p>
+          <h2 id="install-h">Install from GitHub</h2>
+          <p>With Node 22.13+ and a {{host}} client that supports hooks, run both commands in a terminal.</p>
           <div class="cmds">
             <div class="cmd"><code>{{install0}}</code><button class="btn btn--secondary btn--sm" type="button" data-copy="{{install0}}">Copy</button></div>
             <div class="cmd"><code>{{install1}}</code><button class="btn btn--secondary btn--sm" type="button" data-copy="{{install1}}">Copy</button></div>
@@ -185,9 +184,7 @@
         </div>
         <figure class="span-7 start-6 trophy-example">
           <figcaption>Example trophy case</figcaption>
-          <pre class="code"><code>$ .\bin\ada.cmd trophies
-
-Ada's Achievements · 2/50 · 20 pts
+          <pre class="code"><code>Ada's Achievements · 2/50 · 20 pts
 
 Bronze
   ★ Hello, World — Started your first session.
@@ -198,7 +195,7 @@ Bronze
       <div class="limits" id="limits">
         <h3>What {{host}} can track today</h3>
         <p>Session starts and resumes, successful file patches, subagent launches, and supported local tool calls. The tested client omits shell exit status, so shell achievements stay locked. Some hosted events are also missing; Full Stack and Completionist are currently out of reach.</p>
-        <p>Native messages depend on the host. They were absent from the saved desktop views we checked. The Windows companion supplies the styled popup and sound; it shows unlocks earned after it starts.</p>
+        <p>Native achievement notices depend on your {{host}} client. The Windows companion supplies the styled popup and sound; it shows unlocks earned after it starts.</p>
       </div>
     </div>
   </section>
@@ -208,7 +205,7 @@ Bronze
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Install {{name}}</h2>
-        <p>Two local commands, your own trophy case. The code is MIT-licensed.</p>
+        <p>Two commands, your own trophy case. The code is MIT-licensed.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -220,11 +217,11 @@ Bronze
         </div>
         <div class="span-3 footer__col"><h3>Plugin</h3><ul><li><a href="#unlock">Demo</a></li><li><a href="#badges">Badges</a></li><li><a href="#settings">Settings</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Make your own</h3><ul><li><a href="#character">Your character</a></li><li><a href="#install">Install</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Project</h3><ul><li><a href="#install">Local development</a></li><li><a href="LICENSE">MIT licence</a></li><li><a href="https://github.com/fatgeek/ada-achievements-claude">Original Claude edition</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Project</h3><ul><li><a href="{{repo}}">GitHub</a></li><li><a href="LICENSE">MIT licence</a></li><li><a href="https://github.com/fatgeek/ada-achievements-claude">Original Claude edition</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>{{disclaimer}}</span>
-        <span class="credits">Paper Automata art made with Kie.ai. Hero animation built with Remotion. The Windows companion and native {{host}} notices are separate.</span>
+        <span class="credits">Paper Automata art made with Kie.ai. Hero and demo animations rendered with Remotion. The companion supplies the illustrated popup and chime; native {{host}} notices use the host’s styling.</span>
       </div>
     </div>
   </div>

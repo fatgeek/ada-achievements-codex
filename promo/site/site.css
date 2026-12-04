@@ -142,7 +142,6 @@ h1, h2 { hyphens: manual; overflow-wrap: normal; }
 }
 
 /* The companion demonstration sits on the same ground as Ada's paper cutout. */
-.stage-caption { margin: 0; font-size: 13px; color: var(--c-muted); }
 .player-frame video { width: 100%; display: block; accent-color: var(--c-accent); }
 .btn.btn--primary { font-size: 20px; font-weight: 700; }
 @media (max-width: 479px) { .nav-cta-detail { display: none; } }

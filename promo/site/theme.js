@@ -6,7 +6,7 @@ export const THEME = {
   ink: '#F2EADB',
   muted: '#B7C0D1',
   accent: '#4F6BFF',      // approved Codex cobalt, independent of tier metals
-  accentInk: '#FFFFFF',
+  accentInk: '#090C12',
   line: '#394253',
   card: '#090C12',         // cobalt text keeps 4.5:1 contrast on the companion card
   cardLine: '#526078',
