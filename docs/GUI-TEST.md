@@ -29,7 +29,7 @@ Shell-based awards remain unavailable in the tested Codex CLI because its hook e
 
 On Windows with Node 24.22.0 and Codex CLI 0.169.0, all 19 adapter tests passed. Installation from the local marketplace passed in an isolated profile. The app server selected all three `commandWindows` definitions and reported them as untrusted pending review. A separate `cmd.exe` harness drove the same Windows overrides with hook fixtures, verified the two expected unlocks, reopened SQLite, checked that a second edit did not repeat the awards, and confirmed plain shell output earned no shell achievement. It also exercised the packaged `PLUGIN_ROOT` command at a path containing spaces.
 
-The WPF popup rendered in aura and ring styles, including the built-in fallback for a missing custom badge. The ring preview read its trophy data through the existing remotehost connection. The chime playback call completed and the mute preview passed. Audible playback was not independently checked.
+The WPF popup rendered in aura and ring styles, including the built-in fallback for a missing custom badge. The ring preview read its trophy data through the existing remotehost connection. The chime playback call completed and the mute preview passed. The live playback check below verifies both modes with newly earned awards.
 
 These runtime checks use isolated fixture events. The desktop test above checks live notices and a real edit on the remotehost backend.
 
@@ -41,4 +41,8 @@ After the owner reviewed and trusted all three project hooks through the termina
 
 The sample and database have been independently read back on remotehost. No reset or repeat edit is needed. Native visual notice placement was not confirmed by the recorded checks. The two saved desktop chats can be inspected for message appearance and repetition without rerunning the fixture.
 
-The optional WPF companion's aura/ring previews and mute path passed, but audible playback was not independently confirmed. The final README MP4 export remains unrendered pending an approved Windows Remotion route.
+## Live Windows companion and demo
+
+The companion watched the separate remotehost terminal trophy case over SSH. A real Codex patch earned **Plugin Maker**, which displayed the aura badge and played the original chime. Windows registered audio activity for the companion process, and the desktop operator heard it. A separate patch earned **Polyglot** while `-Mute` was on. The ring badge appeared with no companion audio activity. The completed desktop fixture and database retained their original bytes.
+
+The [README demo](ada-achievements-unlock.mp4) was rendered on Windows with NVIDIA NVENC and inspected across six frames. It is 16 seconds at 1280×720 and 30 fps with BT.709 color and AAC stereo. The original chime is in the audio track at 5.067 seconds.

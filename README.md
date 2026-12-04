@@ -64,11 +64,11 @@ Codex displays native `systemMessage` notices with its own styling. The companio
 
 ### Demo
 
-[UnlockDemo](promo/UnlockDemo.jsx) illustrates the Windows popup and chime in 16 seconds. To export from an approved Windows GPU environment with this source, run these commands from `promo`:
+[Watch the 16-second demo](docs/ada-achievements-unlock.mp4) for the Windows companion popup and original chime. To export [the composition](promo/UnlockDemo.jsx) on a Windows GPU with Chrome installed, run these commands from `promo`:
 
 ```powershell
 npm ci
-npm run render -- --concurrency=2
+npm run render -- --concurrency=2 --gl=angle --color-space=bt709 --hardware-acceleration=required --browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe"
 ```
 
 The export is `promo/out/ada-achievements-unlock.mp4`. The player bundle can also be built with `npm run player` on Bash.
