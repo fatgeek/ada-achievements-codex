@@ -2,6 +2,8 @@
 
 Earn Codex achievements and inspect your saved trophy case. The hook adapter runs on Linux and Windows. An optional Windows companion displays the Paper Automata popup and unlock chime.
 
+Ada is named for [Ada Lovelace](https://en.wikipedia.org/wiki/Ada_Lovelace), the mathematician who published an algorithm for Charles Babbage’s proposed Analytical Engine in 1843.
+
 The terminal adapter reuses the original 50-achievement catalog, with Codex names for `AGENTS.md`, settings, plugins, and custom prompts. It handles session starts and resumes, file patches, subagent launches, and observable local tool calls. Shell-based awards require structured exit status, which the tested Codex CLI does not provide to hooks.
 
 Unlocks appear through Codex's native hook messages. The trophy listing uses cobalt blue (`#4F6BFF`) when the terminal supports color. The companion uses the same cobalt for its border, points, and unlock heading. Badge tiers keep their metallic colors.
