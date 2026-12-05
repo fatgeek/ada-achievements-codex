@@ -1,5 +1,5 @@
 :root {
-  --c-ground: #14171E; --c-surface: #1B202A; --c-ink: #F2EADB; --c-muted: #B7C0D1;
+  --c-panel-ink: #05070C; --c-ground: #14171E; --c-surface: #1B202A; --c-ink: #F2EADB; --c-muted: #B7C0D1;
   --c-accent: #4F6BFF; --c-accent-ink: #090C12; --c-line: #394253;
   --c-card: #090C12; --c-card-line: #526078; --c-card-muted: #B7C0D1;
   --c-bronze: #E0904F; --c-silver: #C9D0DC; --c-gold: #F0BE3C; --c-legendary: #E8D24A;

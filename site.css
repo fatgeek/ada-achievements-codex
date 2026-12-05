@@ -67,10 +67,6 @@ code, pre { font-family: var(--font-mono); font-size: .9em; }
 .award img { width: 100%; max-width: 104px; height: auto; transition: transform var(--dur) var(--ease); }
 .award:hover img, .award:focus-visible img { transform: translateY(-2px) scale(1.04); }
 .award__title { max-width: 100%; overflow-wrap: anywhere; font-size: 13px; line-height: 1.25; color: var(--c-ink); }
-.award__blurb { position: absolute; z-index: 3; bottom: calc(100% - 8px); left: 50%; translate: -50% 0; width: 200px; padding: var(--s-2) var(--s-3);
-  background: var(--c-card); border: 1px solid var(--c-card-line); border-radius: var(--r-md); font-size: 13px; color: var(--c-ink);
-  display: none; pointer-events: none; }
-.award:hover .award__blurb, .award:focus-visible .award__blurb { display: block; }
 /* Silver, Gold and Legendary each take a full row on the same ten columns as Bronze. */
 [data-badge-group="1"] { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -165,3 +161,46 @@ h1, h2 { hyphens: manual; overflow-wrap: normal; }
 .hero__note a { color: var(--c-ink); text-decoration: underline; text-underline-offset: .2em; }
 @media (min-width: 1024px) { .stage-head .hero__note { grid-column: 9 / -1; grid-row: 3; margin: 0; } }
 @media (min-width: 1024px) and (max-width: 1279px) { .stage-head .hero__note { grid-column: 7 / -1; } }
+
+/* ===== Comic redesign (comic.css is the shared kit; these are this page's layout choices) ===== */
+/* Headlines: Bangers is narrow, so it runs larger than the old display face. */
+.stage-head h1.comic-title { font-size: clamp(54px, 14vw, 96px); line-height: .9; margin: 0; max-width: 100%; }
+/* The headline shares the row with the splash panel: size it to its five columns so it never overflows. */
+@media (min-width: 1024px) { .stage-head h1.comic-title { font-size: clamp(56px, 6.4vw, 96px); } }
+h2.comic-title { font-size: clamp(36px, 4.2vw, 60px); line-height: .95; }
+.tier__name { font-family: var(--font-comic); font-size: 28px; letter-spacing: .05em; }
+.tier__name { text-shadow: 2px 2px 0 var(--comic-ink); }
+
+/* Hero: the words on the left, the splash panel on the right; stacked below 1024px. */
+@media (min-width: 1024px) {
+  .hero--product .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); align-items: center; }
+  .hero--product .stage-head { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+  .hero--product .stage-head > * { grid-column: auto; grid-row: auto; }
+  .hero--product .hero__stage.stage { grid-column: 6 / -1; margin: 0; flex: none; height: auto; aspect-ratio: 1000 / 820; min-height: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--product .hero__stage.stage { aspect-ratio: 1000 / 820; height: auto; flex: none; margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  .hero--product .hero__stage.stage { aspect-ratio: 720 / 1060; height: auto; flex: none; margin-top: var(--s-5); }
+}
+.hero--product .hero__stage.stage.comic-panel { border-radius: 8px; overflow: hidden; }
+
+/* Panels around the demo, the badge rows and the terminal shot; the caption sits on the border. */
+.panel-frame { padding: 14px; align-self: start; }
+.panel-frame .player-frame { border: 0; border-radius: 4px; box-shadow: none; }
+.panel-frame .shot img { border: 0; border-radius: 4px; }
+.panel-row { padding: 30px 22px 22px; }
+
+/* The badge case as a page of panels: each tier is a panel. */
+.badge-case { gap: var(--s-6); }
+.tier.comic-panel { padding: 26px 22px 18px; }
+@media (max-width: 639px) { .tier.comic-panel { padding: 18px 12px 12px; } }
+/* The angled gutter needs room for its slant at the top and bottom of the badge case. */
+#badges.comic-gutter { padding-top: calc(var(--padt, 96px) + var(--comic-slant)); padding-bottom: calc(var(--padb, 72px) + var(--comic-slant)); }
+
+.tier__name { font-weight: 400; }
+
+/* Keep the closing control inside its phone column instead of its text forcing a wider grid track. */
+.closing__cta { min-width: 0; }
+@media (max-width: 639px) { .closing .btn--wide { min-width: 0; padding-inline: var(--s-5); font-size: 18px; } }
