@@ -7,7 +7,7 @@
   ],
   "pose_count": 50,
   "badge_count": 100,
-  "reuse": "Original Claude ring frames and aura builder unchanged",
+  "reuse": "Original Claude ring frames and aura builder; shared full-silhouette ring placement",
   "badge_directory": "art/paper-automata/badges",
   "badge_manifest": "art/paper-automata/badge-checks.json",
   "highlight": "#4F6BFF",
@@ -25,10 +25,10 @@
     "badges": "Selected Paper Automata aura badges",
     "chime_sha256": "ccb1bcd64480fb61e29f294f9e7614eee4478c1cc58807e6c988b0563a2e675f",
     "final_export": "docs/ada-achievements-unlock.mp4",
-    "final_export_sha256": "dfedccb3eff9dcc775da83fbeabcf23112e9e20b9bdf265cc47feeed5b44c064"
+    "final_export_sha256": "6aa9dfc56afb6155fcabf73c1a34a5695685cb7b093901db85c93f4dc1ffe9c5"
   },
   "host_accent": "Personal accent lookup remains unverified; approved cobalt is the explicit default",
-  "workflow": "Published Codex catalog; rebuild replacement aura/ring badges with the existing custom badge builder and approved poses.",
+  "workflow": "Kie.ai full-figure redraws; original source poses retained. Existing auras and frames; shared ring placement fits the complete silhouette without clipping.",
   "featured_achievements": {
     "code": {
       "title": "First Draft",
@@ -41,5 +41,6 @@
       "art": "Frazzled Ada holding a seashell; silver aura or ring"
     }
   },
-  "catalog_version": "0.2.0"
+  "catalog_version": "0.2.0",
+  "pose_source": "art/paper-automata/poses-full"
 }

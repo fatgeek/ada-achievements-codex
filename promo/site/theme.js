@@ -1,6 +1,7 @@
 // Every colour on the site. build.mjs writes theme.css from this object, and the Remotion stage reads it as a prop,
 // so a re-skin edits this file only. Tier metals follow the badge art (tools/make_badges.py AURA/RING).
 export const THEME = {
+  panelInk: '#05070C',   // comic borders and ink offsets
   ground: '#14171E',      // ink behind the paper artwork
   surface: '#1B202A',
   ink: '#F2EADB',
@@ -17,7 +18,7 @@ export const THEME = {
 
 // CSS custom properties, including the taste kit's --p-* tokens, all derived from THEME.
 export const themeCss = (t = THEME) => `:root {
-  --c-ground: ${t.ground}; --c-surface: ${t.surface}; --c-ink: ${t.ink}; --c-muted: ${t.muted};
+  --c-panel-ink: ${t.panelInk}; --c-ground: ${t.ground}; --c-surface: ${t.surface}; --c-ink: ${t.ink}; --c-muted: ${t.muted};
   --c-accent: ${t.accent}; --c-accent-ink: ${t.accentInk}; --c-line: ${t.line};
   --c-card: ${t.card}; --c-card-line: ${t.cardLine}; --c-card-muted: ${t.cardMuted};
   --c-bronze: ${t.metals.Bronze}; --c-silver: ${t.metals.Silver}; --c-gold: ${t.metals.Gold}; --c-legendary: ${t.metals.Legendary};

@@ -1,502 +1,502 @@
 [
   {
     "file": "art/paper-automata/badges/aura/hello.png",
-    "bytes": 25597,
-    "sha256": "cf7a6b7ace32a9294cb643207de5a0ee9ea6bbf2566e329cd6c3f1e2f9079f28"
+    "bytes": 22764,
+    "sha256": "b12a162790586bd4fe7023a3fd1b3d63e862075ca655386400ef0f67c1ef6617"
   },
   {
     "file": "art/paper-automata/badges/ring/hello.png",
-    "bytes": 28023,
-    "sha256": "de7e1518a8d75ef474641be385ba2420d665ddb691626ee49a80ac49c3d55684"
+    "bytes": 24798,
+    "sha256": "39bb1c3335a70fa38d34bc2fc64e4fb5c065bac61f9a27251fd901a64432c335"
   },
   {
     "file": "art/paper-automata/badges/aura/code.png",
-    "bytes": 23876,
-    "sha256": "e6162e8fccfae0b6db4d4258b48e48c46f97ec19932c40dc02764074420048f1"
+    "bytes": 21729,
+    "sha256": "8047ecb7599f0f4a6b6a5febfec3769557231252a0d9b500135579914361a69d"
   },
   {
     "file": "art/paper-automata/badges/ring/code.png",
-    "bytes": 27856,
-    "sha256": "ff604aadf71039ba4c5c76cdcd61143fdcd0ca792cb54d6be01f71bcc568a735"
+    "bytes": 23500,
+    "sha256": "555565129ae662de8672bc25d41316c03cff2d77052b568b8004a643cc4ab3b1"
   },
   {
     "file": "art/paper-automata/badges/aura/envexample.png",
-    "bytes": 26232,
-    "sha256": "c1d63a5b092288a550518c16e39f23f9563a2e874995f696c33450f648534c0f"
+    "bytes": 23109,
+    "sha256": "61440c0b12cac0a08c9ef533085357c835758f4e6e74b23ef8f265454286a355"
   },
   {
     "file": "art/paper-automata/badges/ring/envexample.png",
-    "bytes": 28177,
-    "sha256": "5ecb625fcc91df1975f7ffb109498acef68ec1e71f2e2e9a4451c611647eb070"
+    "bytes": 24804,
+    "sha256": "04ca200dd9565630e189e526758608632ce14164dfdeade0c849318c2c658ad0"
   },
   {
     "file": "art/paper-automata/badges/aura/fork.png",
-    "bytes": 26555,
-    "sha256": "dc8256a75ee4f08a21bb8957dc0e366f2d0a9ad5de14fe20d900d6dbc15bf5c2"
+    "bytes": 22779,
+    "sha256": "91c413024dc2ed0d5cfcca60b7d4ef93776f6258cb55904ecb1db5b31482494f"
   },
   {
     "file": "art/paper-automata/badges/ring/fork.png",
-    "bytes": 29487,
-    "sha256": "99d1ab30b4be22f2e71689c5aa303778306165f6b12a35e6fc14fdb0eff8a3ac"
+    "bytes": 24866,
+    "sha256": "0f98deffbd197b9a16b6d7ecd80f668bc3b22522c469961e73e1262d90f7c6fa"
   },
   {
     "file": "art/paper-automata/badges/aura/agent.png",
-    "bytes": 24950,
-    "sha256": "30ca84501c22b11421cfae3a4d7bfa4ec7dd8ab022d6a4d1f442d3cc52c29a0a"
+    "bytes": 23184,
+    "sha256": "59f630ea34ac4e30e542e4efe3e7e98d6434fb646da965ec11d8f7c657f00294"
   },
   {
     "file": "art/paper-automata/badges/ring/agent.png",
-    "bytes": 27992,
-    "sha256": "97179bccdb74222cde851cdbf6ec174a69f525a32c19b9fd2e0e49691c817a00"
+    "bytes": 24521,
+    "sha256": "2a0ed80c177c26e309f135e5508809b55f1e833f1d259720ea42310b47acef1a"
   },
   {
     "file": "art/paper-automata/badges/aura/showcase.png",
-    "bytes": 24121,
-    "sha256": "0307d7a7be222df2730bb6ac344e1611d0502a00e644b34cc6eb89220a4cde3b"
+    "bytes": 21305,
+    "sha256": "1d75f6131d4b070bc581bda15c8987e73eedc43475547bfa10963efa0cdbae0c"
   },
   {
     "file": "art/paper-automata/badges/ring/showcase.png",
-    "bytes": 28011,
-    "sha256": "03d2446123909fa24e9f144f6d41cc194f1946e1fbe12ed72f284fc6168abc15"
+    "bytes": 23549,
+    "sha256": "301fb78e149b06fc32387f9ef73f704860a4b5b5fffca74be89d12ec439b144f"
   },
   {
     "file": "art/paper-automata/badges/aura/package.png",
-    "bytes": 27337,
-    "sha256": "2a010dd1d8f8e33ccb964077746cc6e66b696d6186c5d464f1a683948dde5038"
+    "bytes": 26901,
+    "sha256": "e1554b4a09193cd6ab965c1ff010a3422a4e5108d0951b19b5c8791cf8fe5806"
   },
   {
     "file": "art/paper-automata/badges/ring/package.png",
-    "bytes": 29815,
-    "sha256": "62341227d5a5c071129584954da023f25477dda6eba0b1bbb9b94ae82fcbce80"
+    "bytes": 27846,
+    "sha256": "0ef156b00e7444c9b879868b08c02a992a5dfe132c672784070c92abdbadaef3"
   },
   {
     "file": "art/paper-automata/badges/aura/json.png",
-    "bytes": 26374,
-    "sha256": "72a27b34be969ebcf42fdd786841d8ea0fece1db9f69afba5a2130cf25549a61"
+    "bytes": 22837,
+    "sha256": "0c2ba23ea46f8b7ccb0ae5075ecca05a76bbababc4517958f08c3daa3a8fec39"
   },
   {
     "file": "art/paper-automata/badges/ring/json.png",
-    "bytes": 29402,
-    "sha256": "98b2e37b9651ce0c7f5313826a8af24fe3087e166d953c9c9a5bbf711d74a84c"
+    "bytes": 24495,
+    "sha256": "00e2cfc5708eaabb6daa2f2255378ddcaac050f7b2a070bfbcd29df69a648dd2"
   },
   {
     "file": "art/paper-automata/badges/aura/plan.png",
-    "bytes": 25296,
-    "sha256": "fbbdb62c13a77a0a30ba0571e32ca14d7e94af4492de6299cd1360157ec38e42"
+    "bytes": 22780,
+    "sha256": "5a2b63217b56e10a0e48ad344c38f4d4d171b4d8e395b0b1263baf6d8259a6e7"
   },
   {
     "file": "art/paper-automata/badges/ring/plan.png",
-    "bytes": 28645,
-    "sha256": "da0c2a4b1dcc40a80ac40ce46ecdbd6aa5de0e819360b976bd00e26344ff0cac"
+    "bytes": 24558,
+    "sha256": "8859593d7dcd48c9d55e02d5acc1f8854982c56054192e5790fc1dacb3115cf3"
   },
   {
     "file": "art/paper-automata/badges/aura/ask.png",
-    "bytes": 22277,
-    "sha256": "ace86cdf945c9a228b127735fd17acb9e8ee44b23b2b0abf229e05679707fb74"
+    "bytes": 21833,
+    "sha256": "a113952a2752e3a603c36ba3f6254ebc0755fb6487c25011939e67207b4136e2"
   },
   {
     "file": "art/paper-automata/badges/ring/ask.png",
-    "bytes": 24262,
-    "sha256": "9440b766f8a241ef76907e4ca4fb4d57c8dfd5da8fbcf4b56a491b86c51ac407"
+    "bytes": 22979,
+    "sha256": "2b6dffa05bec8430b4a745d9de6fa45e3e1dcb0f245e3699b9349bbb3838fc9a"
   },
   {
     "file": "art/paper-automata/badges/aura/http.png",
-    "bytes": 23602,
-    "sha256": "a88ef6e98fee9f70d2a5c4e6f1f56577959360e05ac935aa6d0862fb56c8a876"
+    "bytes": 22816,
+    "sha256": "baee5aa22eef26401f81765ad62d9369865c36f6f666121fcbeedc37db552bd4"
   },
   {
     "file": "art/paper-automata/badges/ring/http.png",
-    "bytes": 25851,
-    "sha256": "be921676851d115d590acebf371a49ccccc9b7602f56a840029a580d61bd47a3"
+    "bytes": 23907,
+    "sha256": "1cfc21ff4a39d6d387bd5c7c1ebb1077b9c2c0c5b1b9c0039d4250b76afc96f3"
   },
   {
     "file": "art/paper-automata/badges/aura/license.png",
-    "bytes": 24105,
-    "sha256": "58341d50bf088bfb950aec8f5e2d55e104ff2fa79ee4c283cb6f3e70964de27e"
+    "bytes": 22947,
+    "sha256": "23beeb599b303859f8b4a77ac12c4a60b0c28a7d49c1a76abf042419febb4d06"
   },
   {
     "file": "art/paper-automata/badges/ring/license.png",
-    "bytes": 27471,
-    "sha256": "cbf57087e0b00bfa2502eda7d271c9caf783d96497873a7f4b84778d8a4f576f"
+    "bytes": 25313,
+    "sha256": "4b42c344b2a2fa667dbaf9b7bc41787d54aa13a49bf5aa8d2f41f138b42cc5c5"
   },
   {
     "file": "art/paper-automata/badges/aura/changelog.png",
-    "bytes": 23350,
-    "sha256": "55f1e72e00bb73c74fa61849242ff7021e91c01fe326d1eab60aa2654c4c6741"
+    "bytes": 22647,
+    "sha256": "f47eb265c34b7444cb1cbaaa9ba1373ea890751f8bb450f4d12f692865ecf6cc"
   },
   {
     "file": "art/paper-automata/badges/ring/changelog.png",
-    "bytes": 26890,
-    "sha256": "3ba197cb484436b90863696d194dfb0aa3533ca8963f31e7779807cdb9decbdf"
+    "bytes": 24270,
+    "sha256": "d845d5466d828b8bc41225833647ab2bb588177805d75dde4de49babf50a1333"
   },
   {
     "file": "art/paper-automata/badges/aura/script.png",
-    "bytes": 25569,
-    "sha256": "30c0f769c152bf07f22699aae4e0c951faeb853ee92d319c27c22fa408565ce8"
+    "bytes": 26394,
+    "sha256": "a9fdaa507d964cc13b703e91cb43570680fdcc193ad0fb73bef750719b16ead9"
   },
   {
     "file": "art/paper-automata/badges/ring/script.png",
-    "bytes": 27614,
-    "sha256": "588e1d1421f8ee458e1ec9b412400ec46e2212ed0e904b9bfbac8ce7fcac3d1f"
+    "bytes": 27438,
+    "sha256": "4f85ca1fff6ba67c0842525e65609f922e29ff0e8e443f1714fa909af8ab6b5f"
   },
   {
     "file": "art/paper-automata/badges/aura/skillmade.png",
-    "bytes": 24519,
-    "sha256": "74b993d32388b3ddba1f20b1f423a01a3ef19be39461ca089fb11a3e13796c50"
+    "bytes": 24400,
+    "sha256": "620e48dd92352bf50b3a8f5c0e3ce236fede4a5f07c1ef1acbf6ec33bbee45d1"
   },
   {
     "file": "art/paper-automata/badges/ring/skillmade.png",
-    "bytes": 28287,
-    "sha256": "2d6dccaf97ae3a7c01a54f696a1d811bbbeccfca02693635dd31ec9fa95a5229"
+    "bytes": 25724,
+    "sha256": "7984ba07a9dc07c6ea813437fff5c1158f11f61643cd51c60eddb25feeff7bf0"
   },
   {
     "file": "art/paper-automata/badges/aura/mod.png",
-    "bytes": 24627,
-    "sha256": "2bb5a5e10c3921733d35b46472df5656699f6a5c5d9fecc5c4e3ade8dfe06e41"
+    "bytes": 22582,
+    "sha256": "2e578aebea7252a0a7b078639d838ffcb79c0697da3e05e5c099f3ffae3b2ece"
   },
   {
     "file": "art/paper-automata/badges/ring/mod.png",
-    "bytes": 27622,
-    "sha256": "a6ce909e84d35692fb4f3f26a2fddd1612c7be88987c73c63f977cd4e155b19a"
+    "bytes": 24278,
+    "sha256": "d5c91344ebdd34c0caaaea0696e8c0a160daba715d81bcc3e60c0d2073943284"
   },
   {
     "file": "art/paper-automata/badges/aura/notes.png",
-    "bytes": 24276,
-    "sha256": "652a6c3025e24a6446cae4e31faff5fa15e6451e679c57dfb16174bfea4f7027"
+    "bytes": 21677,
+    "sha256": "ce23a5b99ffde97bd3237b0265a28611ac5f94dc29c23b8d686091df1ddcedf5"
   },
   {
     "file": "art/paper-automata/badges/ring/notes.png",
-    "bytes": 27742,
-    "sha256": "dcc24ded6accc28caad42f00e20382654e5ade74c1addc247b709dff8480c7d7"
+    "bytes": 24078,
+    "sha256": "29343493ebe0d1c0c0933adc1fd722851c8b9ee175e46f956842c27a328b3fd4"
   },
   {
     "file": "art/paper-automata/badges/aura/transcript.png",
-    "bytes": 25869,
-    "sha256": "2d871fff878d04fcb3b81010e2f68679926a5bb7309c25f10f1a3ba6bd781b25"
+    "bytes": 23763,
+    "sha256": "3a91a6ec5f7325b97ce52a1ae4dc01d4fbe8dd5113c8427ff75bebc92452940a"
   },
   {
     "file": "art/paper-automata/badges/ring/transcript.png",
-    "bytes": 28705,
-    "sha256": "d6ba11ceb5e38a437acfded64a56bec3df6f594f2d58307676e253fa8804a904"
+    "bytes": 24999,
+    "sha256": "cd776c09b7fbfabb729589ec5d222a100a11a1cc2a79b3d71b461de87da5f8e6"
   },
   {
     "file": "art/paper-automata/badges/aura/svg.png",
-    "bytes": 24305,
-    "sha256": "2c4933e6d81af0852196074acc64d480007cf464039e85798793013fff7787d0"
+    "bytes": 22667,
+    "sha256": "5836ad61108d4420eba455202995366ec17c5b9a1ce3f99a0080a06730558eed"
   },
   {
     "file": "art/paper-automata/badges/ring/svg.png",
-    "bytes": 28262,
-    "sha256": "9d667f5a1c5e4e9fa9bb066dbfc9854b2d1d08cf97c27bd7a0e12d37474ff587"
+    "bytes": 24619,
+    "sha256": "43ed9629db23958578646da379e7cf0f34095162b063e0cd3edcdbc142b7e1ab"
   },
   {
     "file": "art/paper-automata/badges/aura/captions.png",
-    "bytes": 25944,
-    "sha256": "44d89f82091704c3e2f27e47f7b667e494afaf09709da7358ad885a46e140ec2"
+    "bytes": 22256,
+    "sha256": "f8baee46b96a34694d3615ff45f9e215a95241e3296b28ddc84c35fd79616274"
   },
   {
     "file": "art/paper-automata/badges/ring/captions.png",
-    "bytes": 28571,
-    "sha256": "ded1c0fe6241d2cf6c292484a937ee104377c5630548e31987365861e28c7e0c"
+    "bytes": 23869,
+    "sha256": "920fac55f859d4776b46b446326792ec8a2870cebff7a8e2f158a2bb1d7cd33e"
   },
   {
     "file": "art/paper-automata/badges/aura/mcp.png",
-    "bytes": 27153,
-    "sha256": "acfc3675811345d36c8c015723a761c913a6a6a8e6ca019d4598427b14e74382"
+    "bytes": 26398,
+    "sha256": "78ec978506f1bd649889127623e3b872d27d7a6aa7a98381d3d2d2beaff9e151"
   },
   {
     "file": "art/paper-automata/badges/ring/mcp.png",
-    "bytes": 29334,
-    "sha256": "c6514582a8c4d79e945928578100da8ee2466d725495d7e3d7a5adc6fa3b99b2"
+    "bytes": 26355,
+    "sha256": "f70a80bfe3bc06a8761964b477ebab7caa6bdc98c3caf75422baca613d96e42f"
   },
   {
     "file": "art/paper-automata/badges/aura/claudemd.png",
-    "bytes": 27788,
-    "sha256": "d7c5509d738b1a9d3a95717f14b7eb718dbbf08348a73f87c7f26366f94ad9ed"
+    "bytes": 25538,
+    "sha256": "6edcb511f90981db558dfc51c8ca9244d844912ad9e495f5ac23f70cf95b4b1f"
   },
   {
     "file": "art/paper-automata/badges/ring/claudemd.png",
-    "bytes": 30511,
-    "sha256": "c0ea7f619205bfb7731c132e06dc1c2fc8d81b22e49f3c427e84548ad16e2a45"
+    "bytes": 26988,
+    "sha256": "7e256762342eb60e1b0237bf0431e79addb5d78f0dd6996522d4b2de5dc092f7"
   },
   {
     "file": "art/paper-automata/badges/aura/settings.png",
-    "bytes": 26618,
-    "sha256": "30d6be534400e1c368e2c804e7af74aab228baa5153b689c7380ff5239536443"
+    "bytes": 23756,
+    "sha256": "1dc91781b786cbd7d6e77cf44597f56359d7d12d4c16ef37099a7344310b5edc"
   },
   {
     "file": "art/paper-automata/badges/ring/settings.png",
-    "bytes": 30393,
-    "sha256": "b152d343bd329ba3c5ec23afa1572c89b78e3a88b36c2af9bcaf01411f917f1b"
+    "bytes": 24086,
+    "sha256": "d25c311bb848472fa3647316ad5933b159f5315820cd39a56a0fec6480c8ab5e"
   },
   {
     "file": "art/paper-automata/badges/aura/slashcmd.png",
-    "bytes": 25785,
-    "sha256": "255006eab3447c26a7ac7e54e8281aa0ab9dd027bef34012ade20f494788c41b"
+    "bytes": 26170,
+    "sha256": "eaf320226040c3c48eb52a0be747b9601e7de77a2d6f06338aa4bcc114c8e33e"
   },
   {
     "file": "art/paper-automata/badges/ring/slashcmd.png",
-    "bytes": 27987,
-    "sha256": "3597b66efa2b465f2b3fb3a9b436e6d574c32e10b4b4d6143731250f7cccd2f8"
+    "bytes": 25226,
+    "sha256": "8d812adc07b8b506317cece9d5dbeb61dfd29b88931166e3fdf01be126e2c41d"
   },
   {
     "file": "art/paper-automata/badges/aura/worktree.png",
-    "bytes": 25528,
-    "sha256": "2a047b79ffc5f31a9cd8a4d2cf7059daceff796660775ef2ce00445294065ca9"
+    "bytes": 22690,
+    "sha256": "0242ef4da0e0ed91057c68c1939d238a3496078d4077be0ab36ae4a95c33cc46"
   },
   {
     "file": "art/paper-automata/badges/ring/worktree.png",
-    "bytes": 29029,
-    "sha256": "878774531e09455d51eaeb75a1c616ba405f4e36a2c3ffce17e2744a2c6b9c9d"
+    "bytes": 25052,
+    "sha256": "d482f19c7af5fc13bee7ebbcb44c626d9a8fbde71dfd4fe5b9edc5aa41d445e4"
   },
   {
     "file": "art/paper-automata/badges/aura/automation.png",
-    "bytes": 25917,
-    "sha256": "f0762b906621acf1fc5fb0fe296611312011d6df0f32e883b1493251a7ada849"
+    "bytes": 22508,
+    "sha256": "0db3d1bdabf762a3aad078f6cbdd3a6d52aef8d4bdc61c4dca68782b025bc441"
   },
   {
     "file": "art/paper-automata/badges/ring/automation.png",
-    "bytes": 28601,
-    "sha256": "be4ca1c2de4de68c6e5d2dcff2b471ed62a43f1876005889cb6a0bbaf925b0d4"
+    "bytes": 24486,
+    "sha256": "c14052769bc244deeb634aa9fadffbca4d7ffc9afe6f501a13edeb4aea5522a1"
   },
   {
     "file": "art/paper-automata/badges/aura/testwriter.png",
-    "bytes": 26220,
-    "sha256": "254fb2009061eeb3ead584f4c209aa2e24ff2b9f24a5a45f6403195b2587bb61"
+    "bytes": 23135,
+    "sha256": "fae7e595c4ea226ce9dec23f151b0944c8f8fba1a6b40f6b048ffb30d1c255b6"
   },
   {
     "file": "art/paper-automata/badges/ring/testwriter.png",
-    "bytes": 29157,
-    "sha256": "c0f566262a8bf0a8743d668f746f4a6188a5ea426ff63d00ea8711a11f75fd9f"
+    "bytes": 25438,
+    "sha256": "c17266e05a33f9b7c98cea5ca470822f00ae44f2e38dc9d3852dde38344b4b90"
   },
   {
     "file": "art/paper-automata/badges/aura/container.png",
-    "bytes": 22833,
-    "sha256": "ef4a065912f135d9ccaeddef628a606b33fbb70a64e31eebc8431a88015dd2e0"
+    "bytes": 21803,
+    "sha256": "ae3287d1d2ffba022eb37ffe8337d8d3986b8623a2a33492979a1a43f0500ab6"
   },
   {
     "file": "art/paper-automata/badges/ring/container.png",
-    "bytes": 27008,
-    "sha256": "62fc7722efb1b249d4fb1d260eef56e914fb0801d02f19a83e6632cd604c432b"
+    "bytes": 23867,
+    "sha256": "d646dd9d115c221e5260f3beeb76e547836a9c77fcf21fd09f2451a046d465a9"
   },
   {
     "file": "art/paper-automata/badges/aura/bash100.png",
-    "bytes": 26701,
-    "sha256": "dfe6a89a7b0f9639252b9fe82aa141af912689c3efa1eb2e26f8c4726a5f9992"
+    "bytes": 23775,
+    "sha256": "351d91c140f4ae36b9ea62134885cb620eeb4095c69f612848317d7d87a6b79b"
   },
   {
     "file": "art/paper-automata/badges/ring/bash100.png",
-    "bytes": 29378,
-    "sha256": "b2394fe6fb995c941f31d08b70bf77f30ef4e5ec1de0d0f43abc18bada2a2bb5"
+    "bytes": 25033,
+    "sha256": "803ff03dcf4e8241e777951638bc8980f55770fca123069e488991af467022af"
   },
   {
     "file": "art/paper-automata/badges/aura/edit500.png",
-    "bytes": 29720,
-    "sha256": "0a4888996e7f53af33072a3d1c19a8b16b3a3b6b4eabf812669c59f0713b0ece"
+    "bytes": 24597,
+    "sha256": "6654b15b6314fd771268a8d529ee0cea6f813c6276a517438fb66f51a15ef72a"
   },
   {
     "file": "art/paper-automata/badges/ring/edit500.png",
-    "bytes": 30625,
-    "sha256": "4b995f1911702c62541bdcb96bd5ab61edca34618d03d5a8eaaeb7f5c38ae4a4"
+    "bytes": 25501,
+    "sha256": "0a193948ca82be670caab2b105bc4a9df302ca25f906dd51d8036821be4e1b73"
   },
   {
     "file": "art/paper-automata/badges/aura/session50.png",
-    "bytes": 27145,
-    "sha256": "287f2ddbda43b2ff8c8563a529f326ca16b896a5249a71101dd5ab61f0127e9a"
+    "bytes": 23642,
+    "sha256": "ba9a94b31c4f821ed79278afbf6bee2d666f9c4a46ae1e1b76a71f2c70175baa"
   },
   {
     "file": "art/paper-automata/badges/ring/session50.png",
-    "bytes": 29168,
-    "sha256": "d1276b8c8679a92d7cc2eacd283fe14b5ade206c11a3f61abd0edb09872da970"
-  },
-  {
-    "file": "art/paper-automata/badges/aura/swarm.png",
-    "bytes": 30374,
-    "sha256": "96ede62d987af17337e506e2e812c3825ea813b445d29640b553d08d2e54e1e9"
-  },
-  {
-    "file": "art/paper-automata/badges/ring/swarm.png",
-    "bytes": 31792,
-    "sha256": "597fead2e190d2ab4d23ad9b5571abe6a5c35344f0214d00735b2eb07c75126e"
+    "bytes": 25351,
+    "sha256": "a35c5d404c30c5bf3e222f7ddf1a079e01120900dc3ad3b1cdfd1033c7eed63e"
   },
   {
     "file": "art/paper-automata/badges/aura/html25.png",
-    "bytes": 27203,
-    "sha256": "75e2d3df1be38f804c94d0f5ea44ce81d7e34d19a6cd3e33a9b796d897cfd3e2"
+    "bytes": 23515,
+    "sha256": "e973583c9649882eb781ea39e107688c7430d07c5366061c2480d70bda47a1d8"
   },
   {
     "file": "art/paper-automata/badges/ring/html25.png",
-    "bytes": 29556,
-    "sha256": "2464c57835a66fb7b4ad20844c52cfbeb03e89ed7518f4e29b9c2d30740eee8e"
-  },
-  {
-    "file": "art/paper-automata/badges/aura/types10.png",
-    "bytes": 25610,
-    "sha256": "d2e692b87d0d9761b6658b9f4005c8bab623948aa81f9f8923651d30bb8f8e99"
-  },
-  {
-    "file": "art/paper-automata/badges/ring/types10.png",
-    "bytes": 28079,
-    "sha256": "35666be8675ca5c260bd34abf29f1c5d1807a1a43a41da28db3f2429764218a4"
+    "bytes": 24885,
+    "sha256": "024dc141fbfd86760a5e87feda85816131d7a8519f587355c8da2ef84cea23ce"
   },
   {
     "file": "art/paper-automata/badges/aura/night.png",
-    "bytes": 26662,
-    "sha256": "a260840431d5aa605961c9ba7ea932699455a9076a96192b952374657cc4efcb"
+    "bytes": 23688,
+    "sha256": "400c02440c13957dd4e22ac07020b6b27b9c8c9b2b403e3068e758a385a18872"
   },
   {
     "file": "art/paper-automata/badges/ring/night.png",
-    "bytes": 29423,
-    "sha256": "c58e8245db51d34f0f7be2cf2da2930d88a3b2a33e87f7459613cbb7a14796a6"
+    "bytes": 24962,
+    "sha256": "5cbf577ec253def30d49d9c116fcc2d056e9a3d11403785f4002ebeed5c6d0c0"
   },
   {
     "file": "art/paper-automata/badges/aura/early.png",
-    "bytes": 25310,
-    "sha256": "a3decf1f5df9c18b461b234d15cefc78f8c727673f91d939f8481de1e41be47d"
+    "bytes": 23843,
+    "sha256": "5501b1419d8ec6d0a4187680bebe91de3ec308bc18326a6bbf0f4f1708c2d6c8"
   },
   {
     "file": "art/paper-automata/badges/ring/early.png",
-    "bytes": 27585,
-    "sha256": "f1fb420d16b70530a370e1adeeaeed1f1517257eb164fad1ffb56a0b05ef813d"
+    "bytes": 23760,
+    "sha256": "0654b76dc38f6cff49dcd7674672da418f62a67bc72546c5c2525d35c1127d49"
   },
   {
     "file": "art/paper-automata/badges/aura/weekend.png",
-    "bytes": 25019,
-    "sha256": "3bc79c0608b0b0013b3751ef5b2d0e9c8eea473ec2acbbce098f24494fd68afc"
+    "bytes": 22673,
+    "sha256": "dcc7a039f68854dc8bcd3f484bf1cda50db22514ae8a33b3e9249a98361733d2"
   },
   {
     "file": "art/paper-automata/badges/ring/weekend.png",
-    "bytes": 28070,
-    "sha256": "788b2497dfebf2827f12c31ae80791655ca8ce9c2e9f6fba1c4b22c19f1274a4"
-  },
-  {
-    "file": "art/paper-automata/badges/aura/polyglot.png",
-    "bytes": 27870,
-    "sha256": "7d01f1d36615b9c86aaa8f41e4fcc45cfcfd2cd41f89f929f2e500589d2bbdad"
-  },
-  {
-    "file": "art/paper-automata/badges/ring/polyglot.png",
-    "bytes": 30024,
-    "sha256": "19891446ae48588a0eaa3e3496134953959da75a4a425b7596a791731478fed3"
+    "bytes": 24023,
+    "sha256": "d5b159f05b13500891c4aa1c444cfba8b9258831e3179521ff5a689073d75e52"
   },
   {
     "file": "art/paper-automata/badges/aura/docs50.png",
-    "bytes": 24108,
-    "sha256": "db6ab4f679ae9733b0a23dd366b7e8e125d3d950fb6aee9911801f1aa9590296"
+    "bytes": 21885,
+    "sha256": "556349849f253f699f7f5ae1f720b94a38ed45da7ec12480d6edb65bc7745d36"
   },
   {
     "file": "art/paper-automata/badges/ring/docs50.png",
-    "bytes": 27344,
-    "sha256": "c3a133a188af258234a4c20765e32b5e3c5555436bef802746f91c451dface95"
-  },
-  {
-    "file": "art/paper-automata/badges/aura/marathon.png",
-    "bytes": 25691,
-    "sha256": "5f003584eebe8d72951b245f1db6b51b7fe18997112103e2ceb3d5e094ded7ad"
-  },
-  {
-    "file": "art/paper-automata/badges/ring/marathon.png",
-    "bytes": 28813,
-    "sha256": "4f17556d2287aedf0437f1ae6f58b4e6a3c8ba5539a21d06ee3b485149f33a6d"
+    "bytes": 24074,
+    "sha256": "ab2df2f0317f0fd91d033a202f6a263d530215105edd63ad6f85c391945e5e92"
   },
   {
     "file": "art/paper-automata/badges/aura/return10.png",
-    "bytes": 26435,
-    "sha256": "c46a5bf17adbe784323d7763d6e6cb5a869b8e0cd5049961802abe33be36cf8b"
+    "bytes": 23849,
+    "sha256": "e5624ab3f4f056c6dd5467552d2dd146274d8c00560a25ddf68c783916a0762e"
   },
   {
     "file": "art/paper-automata/badges/ring/return10.png",
-    "bytes": 28648,
-    "sha256": "f9757ae673b90f1317e86c48ba7e6569676ad5040c624a51b1955965d013318e"
+    "bytes": 24630,
+    "sha256": "2c778170c4ff01f3232b4dcc57e64d534d8657f862410af4757347f02b7d4479"
   },
   {
     "file": "art/paper-automata/badges/aura/bash1000.png",
-    "bytes": 30435,
-    "sha256": "3f1b3b45061b59e170f70e05e02d839a6a735ac4bc9d9b473645eacc8f4e9b59"
+    "bytes": 25785,
+    "sha256": "d56235b85a75127038a79de4d92e0eb1373e93da33adbd278e527a68a0239fa2"
   },
   {
     "file": "art/paper-automata/badges/ring/bash1000.png",
-    "bytes": 31694,
-    "sha256": "1c5da05f828f6a756453499376c44abdeee4705e5bded14f561b5441c8bfcf7a"
+    "bytes": 25489,
+    "sha256": "7ca4bf1ae15b4821ecf6ce49a433868d4c7c2c3646784f7673264afbb1154cd5"
   },
   {
     "file": "art/paper-automata/badges/aura/session100.png",
-    "bytes": 25116,
-    "sha256": "f1bdae34a7575ab6191292deb6f1e32005ea8e12ed3628d1352f27285dc45eb5"
+    "bytes": 24367,
+    "sha256": "4e260ea486c6b826909c6e08acbd114dccd090aeee3e8993ab0f5ee94236ca96"
   },
   {
     "file": "art/paper-automata/badges/ring/session100.png",
-    "bytes": 27127,
-    "sha256": "682da550da12d9e9cb94c00566df78e6ea0d0205ac8c9a324335ca08b08c4d14"
-  },
-  {
-    "file": "art/paper-automata/badges/aura/streak7.png",
-    "bytes": 24197,
-    "sha256": "c0b4f2aad34e9d3c53320086ddaef888c02f3c71842b62e84e4659086e410c80"
-  },
-  {
-    "file": "art/paper-automata/badges/ring/streak7.png",
-    "bytes": 24044,
-    "sha256": "9c788e916feb89bb93ededb9845ecfb7f4e6d592b356bb64234c7d65380932a6"
-  },
-  {
-    "file": "art/paper-automata/badges/aura/streak30.png",
-    "bytes": 27966,
-    "sha256": "a3017b45cf1cbf98cbbccb9afc4c8dfc32eaf4aceaf5ea37efd4a64655632ffb"
-  },
-  {
-    "file": "art/paper-automata/badges/ring/streak30.png",
-    "bytes": 29371,
-    "sha256": "6932ad0d4c16177b2e60d52b54903cd788ed62ec860b0ba08b63762a131d220c"
+    "bytes": 24184,
+    "sha256": "42cb945bfad3ae53bdc7a8661c23835a06dd1d032900fff615bec082b990af13"
   },
   {
     "file": "art/paper-automata/badges/aura/creative100.png",
-    "bytes": 26611,
-    "sha256": "18c6ae695d21ccb834a96d6efb87f3d705a3f132dc7dcb660ab2aaa6a3b15f42"
+    "bytes": 24403,
+    "sha256": "97822747e2e2f70102415c841b70c5c332c16bb84263e03c9f2b0462557192c4"
   },
   {
     "file": "art/paper-automata/badges/ring/creative100.png",
-    "bytes": 28631,
-    "sha256": "b84ecd4ad303c42eac9ee6fbfc986f0a95d5f847b0320f4c7933af24aea1a045"
-  },
-  {
-    "file": "art/paper-automata/badges/aura/fullstackfiles.png",
-    "bytes": 29034,
-    "sha256": "37d6b2dbbc7cb696e179c60638865d17eeee4e2ab652b0e2eefc0f21e83217a0"
-  },
-  {
-    "file": "art/paper-automata/badges/ring/fullstackfiles.png",
-    "bytes": 30987,
-    "sha256": "1b635175f185df6451bd33737539816882224e0b97c199412480006c1b4cdfbe"
+    "bytes": 24188,
+    "sha256": "a444978af04128ec625a0047b52afcdcd475408c09a4d3f39c571f73c1d0fee2"
   },
   {
     "file": "art/paper-automata/badges/aura/release50.png",
-    "bytes": 26683,
-    "sha256": "270a9ff041b7207bd77a774c279763fc7761130e1689357a575b596aefc69e93"
+    "bytes": 25535,
+    "sha256": "849c5956f8c9c39169ac8dcfd7a7084580371648a62cfef76e40b2cfcefc9cc9"
   },
   {
     "file": "art/paper-automata/badges/ring/release50.png",
-    "bytes": 27780,
-    "sha256": "ab656b64efd4694610b9d5b28871f4a0bb68fded03c75815077dd5d185f62bc3"
+    "bytes": 24312,
+    "sha256": "32c72ecc67469d0f53279666f31ea197dcf918b422e97cde64e7aef15fb59342"
+  },
+  {
+    "file": "art/paper-automata/badges/aura/swarm.png",
+    "bytes": 27192,
+    "sha256": "b1fd8565b6c42bf9af84ffce07888a0ce91957afa1f838cea8171454369e474c"
+  },
+  {
+    "file": "art/paper-automata/badges/ring/swarm.png",
+    "bytes": 26603,
+    "sha256": "31c2c282839d8a3f11fe59f26986c113cac8c8bd525c9ff69d4da8fb6f61a008"
+  },
+  {
+    "file": "art/paper-automata/badges/aura/types10.png",
+    "bytes": 24280,
+    "sha256": "8f6723ca8c97be6fe10c11f9022790546fe4a477da6ec1908d12d15f0ce1f72f"
+  },
+  {
+    "file": "art/paper-automata/badges/ring/types10.png",
+    "bytes": 26143,
+    "sha256": "ac88df579b9ffc60bd1388d273439961f0ee046acf695707750aab5881e921c7"
+  },
+  {
+    "file": "art/paper-automata/badges/aura/polyglot.png",
+    "bytes": 28054,
+    "sha256": "acee116a757a90899ba3ea4f6eca3345d6598a715a6b1a32459f4e76dc0f67d6"
+  },
+  {
+    "file": "art/paper-automata/badges/ring/polyglot.png",
+    "bytes": 26651,
+    "sha256": "f0ba01a471fccf2bf18c9ea21c5653db3a71fd80a356b28b4f12817b24a4e199"
+  },
+  {
+    "file": "art/paper-automata/badges/aura/marathon.png",
+    "bytes": 24304,
+    "sha256": "13191d2edf08656f74c028ab1e241b6fd5eeee93ecfa4509ab6bb391e6d40eac"
+  },
+  {
+    "file": "art/paper-automata/badges/ring/marathon.png",
+    "bytes": 24547,
+    "sha256": "39c6ce61f0eda5ccb044acd255cfa2ebc3ab07f9b920c803c5687128ffc5fbe2"
+  },
+  {
+    "file": "art/paper-automata/badges/aura/streak7.png",
+    "bytes": 23957,
+    "sha256": "a328c4f363a16b579b9ed9cbe61c8215e0957464460b8b8f689781afd3cc68e1"
+  },
+  {
+    "file": "art/paper-automata/badges/ring/streak7.png",
+    "bytes": 22703,
+    "sha256": "1da711ab3d5ec42f154cef5893e5149f2b93815a4c5079c55cf252d6f65a1100"
+  },
+  {
+    "file": "art/paper-automata/badges/aura/streak30.png",
+    "bytes": 25174,
+    "sha256": "b8356de8db50aac0d6fe590501a927a23826397fde9eae4b9ba72785b82ea311"
+  },
+  {
+    "file": "art/paper-automata/badges/ring/streak30.png",
+    "bytes": 24433,
+    "sha256": "4177c761467066b1bc5749db992415c205efcb199d90bad943acb57b42105068"
+  },
+  {
+    "file": "art/paper-automata/badges/aura/fullstackfiles.png",
+    "bytes": 24032,
+    "sha256": "236fd3620a7254815dac0e9282cf353d4572a5fd66a8085a4852e0d02bf0e903"
+  },
+  {
+    "file": "art/paper-automata/badges/ring/fullstackfiles.png",
+    "bytes": 24403,
+    "sha256": "8167451438add9afa2e9164a9ecc0b6ed7fe3e0644acbaf7c79a0f1cec66f770"
   },
   {
     "file": "art/paper-automata/badges/aura/streak100.png",
-    "bytes": 25873,
-    "sha256": "ccee49deeeb87ad37b7774d0ac0eea01c2e2a0d2da42dda209ffd000a9c3aa8e"
+    "bytes": 23745,
+    "sha256": "dfc65f9b0bd384f7e0678048d25e9ec5e51775ae9f6d7679f880683f3c918f0c"
   },
   {
     "file": "art/paper-automata/badges/ring/streak100.png",
-    "bytes": 24428,
-    "sha256": "79525c47de3374bf46365a0500da98890e764b2766b0fcf70baa0a883f7e0aea"
+    "bytes": 21410,
+    "sha256": "2804e6b20c665b0828d38f1a6bc6bb9a0fc3a3715f4f67286008e3377ac66c5d"
   },
   {
     "file": "art/paper-automata/badges/aura/completionist.png",
-    "bytes": 23951,
-    "sha256": "d5084313b2b41f8e8c375009f811d6aa1de2104720c8a247419773d80bdb1339"
+    "bytes": 24001,
+    "sha256": "db09c5a04c728f527c7ac370c823d51307634ac06894ce751eb7f16029600196"
   },
   {
     "file": "art/paper-automata/badges/ring/completionist.png",
-    "bytes": 22106,
-    "sha256": "ebc961b9522dbd25b1b18bdee9a2bcdc60e280e5dd0519fb556284556a1c4006"
+    "bytes": 21172,
+    "sha256": "10e71719f05d2fcf6b1a4e43f879e78de752081c2b68ff5f40938d401a1e6b32"
   }
 ]

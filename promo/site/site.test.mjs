@@ -34,7 +34,7 @@ test('built page has complete local assets and labels the companion accurately',
   assert(html.includes('they do not certify success'));
   assert(html.includes('codex plugin marketplace add fatgeek/ada-achievements-codex'));
   assert(html.includes('codex plugin add ada-achievements-codex@ada-local'));
-  for (const family of ['bowlbyone', 'worksans', 'jetbrainsmono']) {
+  for (const family of ['bangers', 'bowlbyone', 'worksans', 'jetbrainsmono']) {
     assert(readFileSync(join(out, 'fonts', family + '-OFL.txt'), 'utf8').includes('SIL OPEN FONT LICENSE Version 1.1'));
   }
   for (const [, ref] of html.matchAll(/(?:src|href|poster)="([^"#]+)"/g)) {

@@ -23,6 +23,18 @@ Restart Codex, review and trust the three Ada hooks in `/hooks`, then start a fr
 
 A successful file edit with `apply_patch` earns **First Draft**. Ask Codex to show your achievements to see your saved trophy case. Native achievement notices use your Codex client's styling; their visibility varies by client. The Windows companion supplies the illustrated popup and sound.
 
+## Visual trophy case
+
+Open a private visual view of your achievements from a source checkout:
+
+```bash
+./bin/ada case
+```
+
+On Windows, run `.\bin\ada.cmd case`. The page shows earned badges and unlock dates, locked silhouettes, and points per tier. Select a badge for its larger artwork and description.
+
+The command reads your existing progress without awarding or changing anything. It saves one offline HTML file in your Ada data folder and opens your browser when a desktop is available. Run it again to update the snapshot. For a remote host, add `--no-open`, then copy the saved HTML to your computer; its art and fonts are embedded. Use `--output my-case.html` for a different destination or pass a database path to view isolated test progress. Keep the exported file private.
+
 ## Windows popup and chime
 
 [Watch the 16-second demo](docs/ada-achievements-unlock.mp4). It illustrates the companion popup and original chime; the Codex session is rendered, rather than recorded.
@@ -94,7 +106,7 @@ Existing unlock timestamps and counters are retained. Retired badge IDs stay in 
 To test in an isolated workspace, follow the [Linux checklist](docs/CLI-TEST.md) or [Windows checklist](docs/GUI-TEST.md). Both include recorded results and preserve existing progress. Install from a checkout with `codex plugin marketplace add .` before the same plugin-add command above. Source changes require a reinstall or version update to reach an installed snapshot.
 
 ```bash
-node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs cli/catalog.test.mjs cli/reachability.test.mjs
+node --experimental-strip-types --disable-warning=ExperimentalWarning --test cli/cli.test.mjs cli/catalog.test.mjs cli/reachability.test.mjs cli/case.test.mjs case/trophy-case.test.mjs promo/site/site.test.mjs
 
 # With PowerShell available; mocks the data sources and opens no popup:
 pwsh -NoProfile -File cli/popup.test.ps1
